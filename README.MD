@@ -21,7 +21,7 @@
 # Development 
 
 1. Start the website in LocalWP
-2. Replace the url in webpack.mix.js 
+2. Copy `env.sample` to `.env` and replace `WP_URL` 
 3. Run `npm install`
 4. Run `npm watch`
 
