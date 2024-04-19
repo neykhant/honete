@@ -132,6 +132,10 @@ function theme_support_alpinejs() {
         'strategy'  => 'defer',
         'in_footer' => false, // Note: This is the default value.
     ));
+	wp_enqueue_script( 'alpinejs-morph', get_template_directory_uri() . '/public/js/_alpine-morph.min.js', array(), null, array( 
+        'strategy'  => 'defer',
+        'in_footer' => false, // Note: This is the default value.
+    ));
 	wp_enqueue_script( 'alpinejs', get_template_directory_uri() . '/public/js/_alpine.min.js', array(), null, array( 
         'strategy'  => 'defer',
         'in_footer' => false, // Note: This is the default value.

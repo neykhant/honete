@@ -28,8 +28,10 @@
 
 ## Libraries
 - [SwiperJS](https://swiperjs.com/) for the slider function.
-- [AlpineJS](https://alpinejs.dev/) for the reactivity and reusable javascript state & components. 
+- [AlpineJS@3.13.8](https://alpinejs.dev/) for the reactivity and reusable javascript state & components. 
+- [AlpineJS Morph@3.13.8](https://alpinejs.dev/plugins/morph) - morphdom plugin to morph the genereated dom from php, use it in listing pages and other pages.
 - [TailwindCSS](tailwindcss.com) 
+
 
 ## PHP 
 - `resources/php/generate-breadcrumb.php` to generate the breadcrumbs, it will cover most of the cases.
