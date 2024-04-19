@@ -30,12 +30,4 @@
 
 		<?php do_action( 'tailpress_content_start' ); ?>
 
-		<?php
-			$page_slug = null;
-			if(is_page()) {
-				global $post;
-				$page_slug = $post->post_name;
-			}
-		?>
-
 		<main>
