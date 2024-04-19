@@ -48,6 +48,7 @@
 - [ ] All payments must be linked with client accounts.
 - [ ] Under `Settings > Reading` and uncheck `Discourage search engines from indexing this site` 
 - [ ] Update the theme name to be client website name.
+- [ ] Update the theme folder client to be client name and reactivate it Dashboard.
 - [ ] Replace the screenshot with client logo.
 - [ ] Update the backend login url to be `letadminin`. Can use `WPS Hide Login`. 
 - [ ] Update the backend login logo to client logo. Use `resources/php/update-dashboard-logo.php` and change the `background-image`.
