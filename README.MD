@@ -1,6 +1,6 @@
-# Requirements
+# Installation
 
-- Install the wordpress in [LocalWP](https://localwp.com/) by downloading [this blue print](https://drive.google.com/drive/folders/1yBcV8aBw4QXZFc_x7LEvuW0ANoUlQ5Rc?usp=sharing) and copy it to `~/Library/Application Support/Local by Flywheel/blueprints (mac)` or `%AppData%\Local by Flywheel\blueprints`. Then, setup the new wordpress website using blueprint. These plugins are included.
+- Install the wordpress in [LocalWP](https://localwp.com/) by downloading [this blue print](https://drive.google.com/drive/folders/1yBcV8aBw4QXZFc_x7LEvuW0ANoUlQ5Rc?usp=sharing) and copy it to `~/Library/Application Support/Local by Flywheel/blueprints` (mac) or `%AppData%\Local by Flywheel\blueprints` (window). Then, setup the new wordpress website using blueprint. These plugins are included.
   - Advanced Custom Fields PRO - Licensed
   - Advanced Editor Tools 
   - Search & Filter Pro
@@ -17,5 +17,28 @@
   - WPML Multilingual CMS
   - WPML String Translation
   - Yoast Duplicate Post
-  
-- This development project require **ACF PRO** to register the custom blocks. (Already included in blue print)
+
+# Development 
+
+1. Start the website in local
+2. Run `npm install`
+3. Run `npm watch`
+
+# Deployment 
+
+## These steps only need to do in first time deployment
+
+1. Setup the wordpress default in the server and configure the database.
+2. Install WP Migrate with license key and allow push from it 
+3. Push it directly from the most updated LocalWP setup. Please select like below.
+   - [x] Database and keep as default
+   - [x] Media Folder
+   - [ ] Theme (Don't select it, as we will git pull from the server)
+   - [x] Plugins
+4. After that, please go to `<WODPRESS_DIRECTORY>/wp-content/themes` and git pull your projects
+5. Build the CSS and Javascript in your computer and upload to `<WODPRESS_DIRECTORY>/wp-content/themes/<THEME>` 
+
+## Follow these steps for continous updates and deployment 
+
+1. Git pull from `<WODPRESS_DIRECTORY>/wp-content/themes/<THEME>` 
+2. Build the CSS and Javascript in your computer and upload to `<WODPRESS_DIRECTORY>/wp-content/themes/<THEME>` 
