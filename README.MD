@@ -20,9 +20,10 @@
 
 # Development 
 
-1. Start the website in local
-2. Run `npm install`
-3. Run `npm watch`
+1. Start the website in LocalWP
+2. Replace the url in webpack.mix.js 
+3. Run `npm install`
+4. Run `npm watch`
 
 # Resusable 
 

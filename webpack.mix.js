@@ -1,5 +1,8 @@
 let mix = require('laravel-mix');
 let path = require('path');
+require('mix-env-file')
+
+mix.env('.env');
 
 mix.setResourceRoot('../');
 mix.setPublicPath(path.resolve('./'));
@@ -20,12 +23,17 @@ mix.postCss("resources/css/app.css", "css");
 
 mix.postCss("resources/css/editor-style.css", "css");
 
-// mix.browserSync({
-//     proxy: 'http://tailpress.test',
-//     host: 'tailpress.test',
-//     open: 'external',
-//     port: 8000
-// });
+mix.browserSync({
+    proxy: `${process.env.HTTPS ? "http" : "https" }://${process.env.WP_URL}`,
+    host: `${process.env.WP_URL}`,
+    open: 'external',
+    files: [
+        `${__dirname}/**/*.php`,
+        `${__dirname}/**/*.js`,
+        `${__dirname}/**/*.css`,
+    ],
+    port: 8000
+});
 
 if (mix.inProduction()) {
     mix.version();
