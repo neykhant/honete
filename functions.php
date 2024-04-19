@@ -123,3 +123,17 @@ function tailpress_nav_menu_add_submenu_class( $classes, $args, $depth ) {
 
 add_filter( 'nav_menu_submenu_css_class', 'tailpress_nav_menu_add_submenu_class', 10, 3 );
 
+/**
+ * Add script to header and defer.
+ */
+function theme_support_alpinejs() {
+	wp_enqueue_script( 'alpinejs-directive', get_template_directory_uri() . '/js/directives.js', array(), null, array( 
+        'strategy'  => 'defer',
+        'in_footer' => false, // Note: This is the default value.
+    ));
+	wp_enqueue_script( 'alpinejs', get_template_directory_uri() . '/public/js/_alpine.min.js', array(), null, array( 
+        'strategy'  => 'defer',
+        'in_footer' => false, // Note: This is the default value.
+    ));;
+}
+add_action( 'wp_enqueue_scripts', 'theme_support_alpinejs' );

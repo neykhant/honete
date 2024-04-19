@@ -6,13 +6,6 @@
 
  ?>
 
-<header id="header">
+<header id="header" x-data x-header>
    Header of the website
-    <div x-data="{ open: false }">
-        <button @click="open = true">Expand</button>
-    
-        <span x-show="open">
-            Content...
-        </span>
-    </div>
 </header>
