@@ -24,6 +24,34 @@
 2. Run `npm install`
 3. Run `npm watch`
 
+# Resusable 
+
+## Libraries
+- [SwiperJS](https://swiperjs.com/) for the slider function.
+- [AlpineJS](https://alpinejs.dev/) for the reactivity and reusable javascript state & components. 
+- [TailwindCSS](tailwindcss.com) 
+
+## PHP 
+- `resources/php/generate-breadcrumb.php` to generate the breadcrumbs, it will cover most of the cases.
+- `resources/php/disable-wpform-confirmation.php` to disable WPForm confirmation page replacing the form in AJAX.
+- `resources/php/share-links.php` to get share link for social media platforms. 
+- `resources/php/get-reading-time.php` to get the reading time of the content.
+- `resources/php/update-dashboard-logo.php` to update the backend login page's logo.
+
+## Javascript
+- `resources/js/directives/header-base.js` register the new directive `x-header` and add `--header-height` css variable to body style and global `header` state. 
+
+# Development Guideline
+
+- [x] All fonts need to use `fluid font style` to ensure the responsive.
+- [x] All containers need to calculate using maximum and padding calcuation flow. 
+- [x] All styles need to import under app.css in order to work.
+- [x] All common styles must be placed in common.css.
+- [x] All common script must be placed in common.js.
+- [x] All component related css and javascript must be same with component name, for example, if you're writing for header-base.php block, then it should be header-base.js or header-base.css
+- [x] All Alpine JS directives must be imported in directives.js to work. 
+- [x] All JS except Alpine JS must be imported in app.js to work.
+
 # Deployment 
 
 ## These steps only need to do in first time deployment
