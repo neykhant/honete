@@ -5,6 +5,7 @@
 	<meta name="viewport" content="width=device-width">
 	<link rel="profile" href="http://gmpg.org/xfn/11">
 	<link rel="pingback" href="<?php bloginfo( 'pingback_url' ); ?>">
+	<script defer src="<?= get_template_directory_uri(); ?>/public/js/_alpine.min.js"></script>
 
 	<?php wp_head(); ?>
 </head>
@@ -37,14 +38,4 @@
 			}
 		?>
 
-		<main class="<?= $page_slug
-			? $page_slug == "incoming-student"
-				? "relative " . $page_slug
-				: $page_slug
-			: "" ?>">
-		<?php if($page_slug && ($page_slug == "incoming-student")): ?>
-			<div class="absolute top-[42rem] z-0">
-				<img src="<?= get_template_directory_uri(); ?>/public/images/hkchc-bg-spots.png" alt="Background Spots HKCHC" />
-			</div>
-			<div class="relative z-1">
-		<?php endif; ?>
+		<main>
