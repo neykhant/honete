@@ -1,3 +1,5 @@
+// Insert x-header to the header to get the height of the header in Alpine store and set it as a CSS variable
+
 document.addEventListener('alpine:init', () => {
   Alpine.store('header', {
     height: 0,
