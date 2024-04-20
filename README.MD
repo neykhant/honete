@@ -76,13 +76,14 @@
 
 # Live Checklist
 
-- [ ] All payments must be linked with client accounts.
+- [ ] All payments must be linked with client accounts. This is the most important step.
 - [ ] Under `Settings > Reading` and uncheck `Discourage search engines from indexing this site` 
+- [ ] Enable Rank MATH SEO.
 - [ ] Update the theme name to be client website name.
 - [ ] Update the theme folder client to be client name and reactivate it Dashboard.
 - [ ] Replace the screenshot with client logo.
+- [ ] Enable `WP Rocket` if there is optimization in Project Quotation.
+- [ ] Disable WP Cron Job and enable CPANEL Cron JOB to optimize the website. See [this link](https://support.cpanel.net/hc/en-us/articles/10687844130199-How-to-replace-wp-cron-with-cron-job-without-WP-Toolkit). 
+- [ ] Enable `Wordfence` and configure it. 
 - [ ] Update the backend login url to be `letadminin`. Can use `WPS Hide Login`. 
 - [ ] Update the backend login logo to client logo. Use `resources/php/update-dashboard-logo.php` and change the `background-image`.
-- [ ] Enable `WP Rocket` if there is optimization in Project Quotation.
-- [ ] Enable `Wordfence` and configure it. 
-- [ ] Enable Rank MATH SEO.

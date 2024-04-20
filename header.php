@@ -9,17 +9,17 @@
 	<?php wp_head(); ?>
 </head>
 
-<body <?php body_class( 'bg-white text-gray-900 antialiased' ); ?>>
+<body <?php body_class( 'bg-white' ); ?>>
 
 <?php do_action( 'tailpress_site_before' ); ?>
 
-<div id="page" class="min-h-screen flex flex-col <?= is_front_page() ? 'hkchc-home-container' : '' ?>">
+<div id="page" class="min-h-screen flex flex-col <?= is_front_page() ? 'main-home' : '' ?>">
 
 	<?php do_action( 'tailpress_header' ); ?>
 
 	<?php do_action('vo_header'); ?>
 
-	<div id="content" class="site-content <?= !is_front_page() ? 'mt-[var(--header-height)] site-content-container' : '' ?>">
+	<div id="content" class="site-content <?= !is_front_page() ? '' : '' ?>">
 
 		<?php if ( is_front_page() ) { ?>
 			<!-- Start introduction -->
@@ -29,4 +29,4 @@
 
 		<?php do_action( 'tailpress_content_start' ); ?>
 
-		<main>
+		<main>	
