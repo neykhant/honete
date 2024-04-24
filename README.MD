@@ -44,7 +44,9 @@
 ## Javascript
 - `resources/js/directives/header-base.js` register the new directive `x-header` and add `--header-height` css variable to body style and global `header` state. 
 
-# Development Guideline
+# Development 
+
+## Guideline
 
 - [x] All fonts need to use `fluid font style` to ensure the responsive.
 - [x] All containers need to calculate using maximum and padding calcuation flow. 
@@ -54,6 +56,14 @@
 - [x] All component related css and javascript must be same with component name, for example, if you're writing for header-base.php block, then it should be header-base.js or header-base.css
 - [x] All Alpine JS directives must be imported in directives.js to work. 
 - [x] All JS except Alpine JS must be imported in app.js to work.
+- [x] All vector images should be used .svg extension such as Logo
+
+## Checklist 
+
+- [ ] Update the favicon (ask from designer).
+- [ ] Confirm the WPML - language slug with client through PM (Malaysia). 
+- [ ] Ready all content before two weeks of deadline by client through PM (Malaysia) including multi language.
+- [ ] SEO Meta Title, Description mush be ready before two weeks of deadline.
 
 # Deployment 
 
