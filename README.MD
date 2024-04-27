@@ -20,10 +20,12 @@
 
 # Development 
 
-1. Start the website in LocalWP
-2. Copy `env.sample` to `.env` and replace `WP_URL` 
-3. Run `npm install`
-4. Run `npm watch`
+1. Fork this Git (use the fork icon under gitlab and create new project).
+2. Clone the Git.
+3. Start the website in LocalWP
+4. Copy `env.sample` to `.env` and replace `WP_URL` 
+5. Run `npm install`
+6. Run `npm watch`
 
 # Resusable 
 
