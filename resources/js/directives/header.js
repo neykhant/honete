@@ -3,6 +3,10 @@
 document.addEventListener('alpine:init', () => {
   Alpine.store('header', {
     height: 0,
+    isScrollDown: false,
+    setScrollDown(scrollDown) {
+      this.isScrollDown = scrollDown;
+    },
     setHeight(height) {
       this.height = height;
     },
@@ -25,5 +29,17 @@ document.addEventListener('alpine:init', () => {
     }); 
     
     observer.observe(header); 
+
+    let prevScroll = window.scrollY;
+    window.addEventListener('scroll', () => {
+        let currentScroll = window.scrollY;
+        console.log(currentScroll, prevScroll);
+        if (prevScroll > currentScroll) {
+          Alpine.store('header').setScrollDown(false);
+        } else {
+          Alpine.store('header').setScrollDown(true);
+        }
+        prevScroll = currentScroll <= 0 ? 0 : currentScroll;
+    })
   })
 });

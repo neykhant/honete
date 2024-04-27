@@ -6,6 +6,6 @@
 
  ?>
 
-<header id="header" x-data x-header>
+<header id="header" x-header :class="$store.header.isScrollDown ? 'scrolled-down' : 'scrolled-up'">
    Header of the website
 </header>
