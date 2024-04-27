@@ -1,9 +1,9 @@
 {
-  "name": "hkcdc/base",
+  "name": "vo-custom-blocks/base",
   "title": "Base",
   "description": "A custom base block - example",
-  "category": "formatting",
-  "icon": "admin-comments",
+  "category": "vo-custom-blocks",
+  "icon": "block-default",
   "keywords": ["base"],
   "acf": {
     "mode": "preview",

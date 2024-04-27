@@ -142,3 +142,19 @@ function theme_support_alpinejs() {
     ));;
 }
 add_action( 'wp_enqueue_scripts', 'theme_support_alpinejs' );
+
+function theme_support_custom_blocks( $block_categories, $editor_context ) {
+    if ( ! empty( $editor_context->post ) ) {
+        array_unshift(
+            $block_categories,
+            array(
+                'slug'  => 'vo-custom-blocks',
+                'title' => __( 'VO Custom Blocks', 'vo-custom-blocks' ),
+                'icon'  => null,
+            )
+        );
+    }
+    return $block_categories;
+}
+
+add_filter( 'block_categories_all', 'theme_support_custom_blocks', 10, 2 );
