@@ -27,6 +27,9 @@
 5. Run `npm install`
 6. Run `npm watch`
 
+## Get updates from the `wordpress-tailwind-base-theme` 
+1. Follow [this guide](https://docs.gitlab.com/ee/user/project/repository/forking_workflow.html#from-the-command-line) from Gitlab to get update from the fork
+
 # Resusable 
 
 ## Libraries
