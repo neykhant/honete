@@ -30,6 +30,16 @@
 ## Get updates from the `wordpress-tailwind-base-theme` 
 1. Follow [this guide](https://docs.gitlab.com/ee/user/project/repository/forking_workflow.html#from-the-command-line) from Gitlab to get update from the fork
 
+## Fix the syntax highlighting in css
+1. Place the below code into .vscode/settings.json
+```json
+{
+    "files.associations": {
+        "*.css": "tailwindcss"
+      }
+}
+```
+
 # Resusable 
 
 ## Libraries
