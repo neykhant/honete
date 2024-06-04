@@ -11,8 +11,10 @@ module.exports = {
     "./resources/js/*.js",
     "./safelist.txt",
   ],
-  theme: {
+  corePlugins: {
     container: false,
+  },
+  theme: {
     extend: {
       colors: tailpress.colorMapper(
         tailpress.theme("settings.color.palette", theme)
@@ -44,5 +46,6 @@ module.exports = {
       "4k": tailpress.theme("settings.layout.4k", theme),
     },
   },
-  plugins: [tailpress.tailwind],
+  layers: ['./resources/css/app.css'],
+  plugins: [tailpress.tailwind, require('./class-intellisense')],
 };
