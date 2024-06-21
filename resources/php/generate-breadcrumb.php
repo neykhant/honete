@@ -26,7 +26,7 @@ function get_current_page_menu_item_id($menu_location, $current_menu_id = null) 
     return false;
 }
 
-function build_breadcrumbs_from_menu($menu_location, $current_menu_id = null) {
+function build_breadcrumbs_from_menu($menu_location, $current_menu_id = null, $include_current_page = true) {
     $current_menu_item_id = get_current_page_menu_item_id($menu_location, $current_menu_id);
     $currnet_url = get_permalink(get_the_ID());
     $home_id = get_option('page_on_front');
@@ -54,7 +54,10 @@ function build_breadcrumbs_from_menu($menu_location, $current_menu_id = null) {
 
     $breadcrumbs = array_reverse($breadcrumbs); // Reverse the breadcrumbs to get the correct order
     // $breadcrumbs[] = '<span>' . get_the_title() . '</span>'; // Add current page title without a link
-    // array_push($breadcrumbs, '<span>' . get_the_title() . '</span>');
+
+    if (count($breadcrumbs) <= 1 && $include_current_page) {
+        array_push($breadcrumbs, '<li class="breadcrumb-list"><a class="page-link active" href="#">' . get_the_title() . '</a></li>');  
+    }
 
 
     echo implode('', $breadcrumbs); // Output the breadcrumbs
