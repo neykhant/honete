@@ -59,6 +59,11 @@ function tailpress_enqueue_scripts() {
 	// 	wp_enqueue_script( 'tailpress', 'http://localhost:8080/js/app.js', array(), $theme->get( 'Version' ));
 	// }
 
+	wp_localize_script( 'tailpress', 'wpApiSettings', array(
+		'root' => esc_url_raw( rest_url() ),
+		'nonce' => wp_create_nonce( 'wp_rest' )
+	) );
+
 }
 
 add_action( 'wp_enqueue_scripts', 'tailpress_enqueue_scripts' );
