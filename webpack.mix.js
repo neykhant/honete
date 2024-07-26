@@ -10,6 +10,7 @@ mix.setPublicPath(path.resolve('./'));
 mix.webpackConfig({
     watchOptions: { ignored: [
         path.posix.resolve(__dirname, './node_modules'),
+        path.posix.resolve(__dirname, "./mix-manifest.json"),
         path.posix.resolve(__dirname, './css'),
         path.posix.resolve(__dirname, './js')
     ] }
