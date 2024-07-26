@@ -26,5 +26,14 @@
     "typography": {
       "fontSizes": []
     }
+  },
+  "styles": {
+    "elements": {
+      "link": {
+        "typography": {
+          "textDecoration": false
+        }
+      }
+    }
   }
 }
