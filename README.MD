@@ -80,7 +80,7 @@
 - [ ] Ready all content before two weeks of deadline by client through PM (Malaysia) including multi language.
 - [ ] SEO Meta Title, Description mush be ready before two weeks of deadline.
 
-# Deployment 
+# Deployment (General)
 
 ## These steps only need to do in first time deployment
 
@@ -98,6 +98,23 @@
 
 1. Git pull from `<WODPRESS_DIRECTORY>/wp-content/themes/<THEME>` 
 2. Build the CSS and Javascript in your computer and upload to `<WODPRESS_DIRECTORY>/wp-content/themes/<THEME>` 
+
+# Deployment (With Phases)
+
+if the project have multiple launch phases, we must follow in this order. 
+
+## First Launch (Discss with Stan about this one)
+
+1. Follow all steps from general in the first phases. 
+2. Define the launch procedure for next phases. 
+   
+## Continous Phases (Discss with Stan about this one)
+
+1. Git pull from `<WODPRESS_DIRECTORY>/wp-content/themes/<THEME>` 
+2. Build the CSS and Javascript in your computer and upload to `<WODPRESS_DIRECTORY>/wp-content/themes/<THEME>` 
+3. Use WP Migrate from the development environment to UAT environment to move * ONLY PLUGINS, MEIDA FILES *. WE MUST NOT REPLACE THE DATABSE. 
+4. Ask client to confirm the new features in the UAT environment. 
+5. If client confirm the UAT environment, deploy to the production with the approach that Stan suggested. 
 
 # Live Checklist
 
