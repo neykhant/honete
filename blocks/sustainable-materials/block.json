@@ -1,0 +1,15 @@
+{
+  "name": "vo-custom-blocks/sustainable-materials",
+  "title": "Sustainable-materials",
+  "description": "A custom sustainable-materials block - example",
+  "category": "vo-custom-blocks",
+  "icon": "block-default",
+  "keywords": ["sustainable-materials"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "sustainable-materials.php"
+  },
+  "supports": {
+    "anchor": true
+  }
+}

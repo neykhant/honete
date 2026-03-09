@@ -1,0 +1,27 @@
+.footer-navigation-menu.footer.quick-links {
+  @apply w-full;
+}
+
+.footer-navigation-menu.footer.quick-links > .footer-menu {
+  @apply grid grid-cols-1 sm:grid-cols-[150px_150px] md:grid-cols-[170px_170px] lg:grid-cols-[200px_200px] 3xl:grid-cols-[260px_260px] gap-[32px] lg:gap-10;
+}
+
+.footer-menu > .menu-item-has-children {
+  /* @apply mb-4; */
+}
+
+.footer-menu > .menu-item-has-children > a {
+  @apply relative text-white text-start w-full pb-1 border-b border-b-logo-orange inline-block mb-5 text-navigation font-secondary font-semibold leading-100;
+}
+
+/* .footer-menu > .menu-item-has-children > .sub-menu > li {
+  @apply mb-4;
+} */
+
+.footer-menu > .menu-item-has-children > .sub-menu > li > a {
+  @apply text-white text-center hover:text-logo-orange duration-300 transition-all inline-block mb-3 text-body-md font-primary font-normal leading-150;
+}
+
+.copy-right-footers > a {
+  @apply text-white text-body-sm font-primary opacity-[0.5] font-normal leading-160 hover:text-logo-orange duration-300 transition-all;
+}

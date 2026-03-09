@@ -1,0 +1,15 @@
+{
+  "name": "vo-custom-blocks/privacy-policy",
+  "title": "Privacy-policy",
+  "description": "A custom privacy-policy block - example",
+  "category": "vo-custom-blocks",
+  "icon": "block-default",
+  "keywords": ["privacy-policy"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "privacy-policy.php"
+  },
+  "supports": {
+    "anchor": true
+  }
+}
