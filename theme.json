@@ -16,12 +16,52 @@
     },
     "color": {
       "palette": [
-        {
-          "name": "Primary",
-          "slug": "primary",
-          "color": "#758592"
-        }
-      ]
+          {
+            "name": "Logo Orange",
+            "slug": "logo-orange",
+            "color": "#F89503"
+          },
+          {
+            "name": "Logo Green",
+            "slug": "logo-green",
+            "color": "#034B22"
+          },
+          {
+            "name": "Primary Dark Grey",
+            "slug": "primary-dark-grey",
+            "color": "#3E3C3C"
+          },
+          {
+            "name": "Light Orange",
+            "slug": "light-orange",
+            "color": "#FFF7F2"
+          },
+          {
+            "name": "Light Green",
+            "slug": "light-green",
+            "color": "#F9FFF4"
+          },
+          {
+            "name": "Black 80",
+            "slug": "black-80",
+            "color": "#333333"
+          },
+          {
+            "name": "Primary Orange",
+            "slug": "primary-orange",
+            "color": "#ED7D31"
+          },
+          {
+            "name": "Black 20",
+            "slug": "black-20",
+            "color": "#CCCCCC"
+          },
+          {
+            "name": "Black 60",
+            "slug": "black-60",
+            "color": "#666"
+          }
+        ]
     },
     "typography": {
       "fontSizes": []

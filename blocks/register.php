@@ -15,6 +15,22 @@ function register_acf_blocks() {
      * @link https://developer.wordpress.org/reference/functions/register_block_type/
      */
     register_block_type( dirname(__FILE__) . '/base' );
+    register_block_type( dirname(__FILE__) . '/about-section' );
+    register_block_type( dirname(__FILE__) . '/product-section' );
+    register_block_type( dirname(__FILE__) . '/our-factory-section' );
+    register_block_type( dirname(__FILE__) . '/sustainability' );
+    register_block_type( dirname(__FILE__) . '/connect-with-us' );
+    register_block_type( dirname(__FILE__) . '/home-banner' );
+    register_block_type( dirname(__FILE__) . '/about-page-banner' );
+    register_block_type( dirname(__FILE__) . '/about-our-story' );
+    register_block_type( dirname(__FILE__) . '/about-card-list' );
+    register_block_type( dirname(__FILE__) . '/privacy-policy' );
+    register_block_type( dirname(__FILE__) . '/search-result' );
+    register_block_type( dirname(__FILE__) . '/not-found-result' );
+    register_block_type( dirname(__FILE__) . '/sustainability-banner' );
+    register_block_type( dirname(__FILE__) . '/sustainable-materials' );
+    register_block_type( dirname(__FILE__) . '/our-commitment' );
+    register_block_type( dirname(__FILE__) . '/contact-us-form' );
 }
 // Here we call our register_acf_block() function on init.
 add_action( 'init', 'register_acf_blocks' );
@@ -27,6 +43,22 @@ function allowed_blocks_type($allowed_block_types, $editor_context ) {
 
     return array(
         'vo-custom-blocks/base',        
+        'vo-custom-blocks/about-section',        
+        'vo-custom-blocks/product-section',        
+        'vo-custom-blocks/our-factory-section',        
+        'vo-custom-blocks/sustainability',
+        'vo-custom-blocks/connect-with-us',
+        'vo-custom-blocks/home-banner',
+        'vo-custom-blocks/about-page-banner',
+        'vo-custom-blocks/about-our-story',
+        'vo-custom-blocks/about-card-list',
+        'vo-custom-blocks/privacy-policy',
+        'vo-custom-blocks/search-result',
+        'vo-custom-blocks/not-found-result',
+        'vo-custom-blocks/sustainability-banner',
+        'vo-custom-blocks/sustainable-materials',
+        'vo-custom-blocks/our-commitment',
+        'vo-custom-blocks/contact-us-form',
     );
 }
 

@@ -1,0 +1,35 @@
+<?php
+
+/**
+ * Base Block template.
+ *
+ * @param array $block The block settings and attributes.
+ */
+
+$title = !empty(get_field('title')) ? get_field('title') : 'Your text here...';
+$description = !empty(get_field('description')) ? get_field('description') : 'Your text here...';
+$image = !empty(get_field('image')) ? get_field('image') : [];
+$image_description = !empty(get_field('image_description')) ? get_field('image_description') : 'Your text here...';
+
+?>
+
+<section block-name="about-page-banner" class="py-[100px]">
+    <div class="container-base">
+        <div class="container-md ">
+            <div class="flex flex-col gap-10 lg:gap-[60px]">
+                <div class="flex flex-col gap-5">
+                    <div class="text-black text-center heading1 font-secondary font-semibold leading-120"><?= $title ?></div>
+                    <div class="text-black-80 text-body-lg font-primary font-normal leading-150"><?= $description ?></div>
+                </div>
+                <div class="flex flex-col xl:flex-row justify-between items-center gap-5 lg:gap-20">
+                    <img class="flex-1 aspect-[680/450] w-full" src="<?= esc_url($image['url']) ?>"
+                        alt="<?= esc_attr($image['alt'] ?? '') ?>">
+                    <div class="text-black-80 w-full max-w-[800] font-primary text-body-lg leading-150 font-normal">
+                        <?= $image_description ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>

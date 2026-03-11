@@ -1,0 +1,129 @@
+.primary-menu > ul.menu {
+  @apply flex justify-between gap-[20px] 4xl:gap-[60px] items-center;
+}
+
+.primary-menu > ul.menu > li {
+  @apply hover:text-logo-orange text-black;
+}
+
+.primary-menu > ul.menu > li > a {
+  @apply relative transition-all duration-300 font-secondary font-semibold leading-100 text-navigation;
+}
+
+.primary-menu > ul.menu > li {
+  @apply relative;
+}
+
+.primary-menu > ul.menu > li::before {
+  @apply content-[""] absolute left-0 bottom-[-3px] w-full h-[2px]  bg-logo-orange hover:scale-x-100 scale-x-0 transition-transform duration-300 origin-left;
+}
+
+.primary-menu > ul.menu > li:nth-child(3) .sub-menu {
+  /* top-[197%] */
+  @apply absolute left-0 shadow-[0_4px_20px_0_rgba(0_0_0_0.10)] z-[11] top-[200%] mt-2 bg-white hidden transition-opacity duration-300;
+}
+
+.primary-menu > ul.menu > li:nth-child(3) .sub-menu > li {
+  @apply px-[28px] py-3 whitespace-nowrap text-black text-button font-semibold leading-100 transition-all duration-300 hover:bg-logo-orange;
+}
+
+.primary-menu > .menu > .menu-item-has-children > .sub-menu.show {
+  @apply block;
+}
+
+.primary-menu > .menu > .menu-item-has-children {
+  @apply relative;
+}
+
+.primary-menu > .menu > .menu-item-has-children::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  height: 40px;
+  width: 100%;
+}
+
+.primary-menu > .menu > .menu-item-has-children > a {
+  @apply relative;
+}
+
+.primary-menu > .menu > .menu-item-has-children > a::after {
+  content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="8" height="5" viewBox="0 0 8 5" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M1 0L4 3L7 0L8 1L4 5L0 1L1 0Z" fill="black"/></svg>');
+}
+
+.primary-menu > .menu > .menu-item-has-children > a::after {
+  @apply ml-1 4xl:ml-3 absolute top-1/2 transform -translate-y-1/2;
+}
+
+.primary-menu > .menu > .menu-item-has-children:hover > a::after {
+  content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="8" height="5" viewBox="0 0 8 5" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M1 0L4 3L7 0L8 1L4 5L0 1L1 0Z" fill="%23ED7D31"/></svg>');
+}
+
+.header-fixed-bar {
+  /* @apply opacity-0 right-0 w-full translate-x-full transition-all duration-300; */
+  &.active {
+    @apply opacity-100 w-full -translate-x-0 transition-all duration-300;
+  }
+  /* .primary-menu li {
+    @apply mb-10;
+  }
+  .primary-menu li a {
+    @apply heading6 font-bold text-white leading-[normal] relative flex items-center 
+        hover:text-light-brown transition-all duration-300
+        after:block after:content-normal after:relative after:ml-[10px] hover:after:ml-[30px] after:transition-all after:duration-300;
+    &::after {
+      content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="11" viewBox="0 0 12 11" fill="none"><path d="M7.195 10.83L12 5.99998L7.195 1.16998C7.1516 1.11299 7.09647 1.066 7.03333 1.03217C6.9702 0.998342 6.90053 0.978476 6.82904 0.973915C6.75756 0.969354 6.68593 0.980205 6.61901 1.00573C6.55208 1.03126 6.49142 1.07087 6.44114 1.12188C6.39085 1.17289 6.35211 1.23411 6.32754 1.30139C6.30297 1.36867 6.29315 1.44045 6.29873 1.51186C6.30431 1.58327 6.32517 1.65265 6.35989 1.7153C6.39462 1.77795 6.4424 1.8324 6.5 1.87498L10.095 5.49998L0.53 5.49998C0.397391 5.49998 0.270215 5.55266 0.176447 5.64643C0.0826786 5.74019 0.0299995 5.86737 0.0299995 5.99998C0.0299995 6.13259 0.0826786 6.25977 0.176447 6.35353C0.270215 6.4473 0.397391 6.49998 0.529999 6.49998L10.095 6.49998L6.5 10.125C6.40651 10.2191 6.35425 10.3466 6.35472 10.4792C6.35519 10.6119 6.40835 10.739 6.5025 10.8325C6.59665 10.926 6.72409 10.9782 6.85677 10.9778C6.98945 10.9773 7.11651 10.9241 7.21 10.83L7.195 10.83Z" fill="white"/></svg>');
+    }
+    &:hover::after {
+      content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="11" viewBox="0 0 12 11" fill="none"><path d="M7.195 10.83L12 5.99998L7.195 1.16998C7.1516 1.11299 7.09647 1.066 7.03333 1.03217C6.9702 0.998342 6.90053 0.978476 6.82904 0.973915C6.75756 0.969354 6.68593 0.980205 6.61901 1.00573C6.55208 1.03126 6.49142 1.07087 6.44114 1.12188C6.39085 1.17289 6.35211 1.23411 6.32754 1.30139C6.30297 1.36867 6.29315 1.44045 6.29873 1.51186C6.30431 1.58327 6.32517 1.65265 6.35989 1.7153C6.39462 1.77795 6.4424 1.8324 6.5 1.87498L10.095 5.49998L0.53 5.49998C0.397391 5.49998 0.270215 5.55266 0.176447 5.64643C0.0826786 5.74019 0.0299995 5.86737 0.0299995 5.99998C0.0299995 6.13259 0.0826786 6.25977 0.176447 6.35353C0.270215 6.4473 0.397391 6.49998 0.529999 6.49998L10.095 6.49998L6.5 10.125C6.40651 10.2191 6.35425 10.3466 6.35472 10.4792C6.35519 10.6119 6.40835 10.739 6.5025 10.8325C6.59665 10.926 6.72409 10.9782 6.85677 10.9778C6.98945 10.9773 7.11651 10.9241 7.21 10.83L7.195 10.83Z" fill="%23E8812B"/></svg>') !important;
+    }
+  } */
+}
+
+/* //for mobile */
+
+.primary-menu-mobile > ul.menu-mobile {
+  @apply flex flex-col gap-[20px] items-start;
+}
+
+.primary-menu-mobile > ul.menu-mobile > li:nth-child(3) {
+  @apply relative;
+}
+
+.primary-menu-mobile > ul.menu-mobile > li:nth-child(3) .sub-menu {
+  @apply opacity-0 h-0 w-full translate-y-0 transition-opacity duration-300;
+}
+
+.primary-menu-mobile > ul.menu-mobile > li > a {
+  @apply mb-2 inline-block;
+}
+
+.primary-menu-mobile > ul.menu-mobile > li {
+  @apply relative transition-all duration-300 w-full font-secondary font-semibold leading-100 text-navigation;
+}
+
+.primary-menu-mobile > .menu-mobile > .menu-item-has-children > .sub-menu.show {
+  @apply opacity-100 flex flex-col gap-2 items-start h-full mt-3 right-0 w-full -translate-y-0 transition-opacity duration-300;
+}
+
+.primary-menu-mobile > .menu-mobile > .menu-item-has-children > a {
+  @apply relative inline-block w-full;
+}
+
+.primary-menu-mobile > .menu-mobile > .menu-item-has-children > a::after {
+  @apply absolute right-0;
+  content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="8" height="5" viewBox="0 0 8 5" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M1 0L4 3L7 0L8 1L4 5L0 1L1 0Z" fill="black"/></svg>');
+}
+
+.primary-menu-mobile
+  > .menu-mobile
+  > .menu-item-has-children:has(.show)
+  > a::after {
+  @apply transform rotate-180;
+  content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="8" height="5" viewBox="0 0 8 5" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M1 0L4 3L7 0L8 1L4 5L0 1L1 0Z" fill="%23ED7D31"/></svg>');
+}
+
+.primary-menu-mobile > ul.menu-mobile > li:nth-child(3) a.show {
+  @apply border-b border-b-logo-orange inline-block;
+}

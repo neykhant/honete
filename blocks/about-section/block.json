@@ -1,0 +1,15 @@
+{
+  "name": "vo-custom-blocks/about-section",
+  "title": "About-section",
+  "description": "A custom about-section block - example",
+  "category": "vo-custom-blocks",
+  "icon": "block-default",
+  "keywords": ["about-section"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "about-section.php"
+  },
+  "supports": {
+    "anchor": true
+  }
+}

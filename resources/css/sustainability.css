@@ -1,0 +1,20 @@
+
+#prev-btn:enabled:hover svg,
+#next-btn:enabled:hover svg {
+  color: white;
+}
+
+#prev-btn:enabled:hover,
+#next-btn:enabled:hover {
+  background-color: theme('colors.primary-orange'); 
+}
+
+
+.hide-scrollbar {
+  -ms-overflow-style: none; 
+  scrollbar-width: none;  
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;          
+}

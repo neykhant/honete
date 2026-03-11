@@ -1,0 +1,19 @@
+/* @layer utilities {
+  .bg-connect-sm {
+    background-image: url('../images/connect/bg-connect-sm.jpg');
+  }
+  @media (min-width: 768px) {
+    .md\:bg-connect-us {
+      background-image: url('../images/connect/bg-connect-us.png');
+    }
+  }
+} */
+
+.bg-connect-sm {
+  /* background-image: url("../images/connect/bg-connect-sm.jpg"); */
+}
+@media (min-width: 768px) {
+  .md\:bg-connect-us {
+    /* background-image: url("../images/connect/bg-connect-us.png"); */
+  }
+}

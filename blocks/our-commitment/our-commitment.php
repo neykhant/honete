@@ -1,0 +1,42 @@
+<?php
+
+/**
+ * Base Block template.
+ *
+ * @param array $block The block settings and attributes.
+ */
+
+$description = !empty(get_field('description')) ? get_field('description') : 'Your text here...';
+$title = !empty(get_field('title')) ? get_field('title') : "";
+$numberList = !empty(get_field('cart_commit_list')) ? get_field('cart_commit_list') : [];
+
+?>
+
+<div block-name="our-commitment" class="py-[40px] lg:py-[100px] bg-light-green">
+    <div class="container-base">
+        <div class="container-md flex flex-col justify-center items-center">
+            <div class="flex flex-col justify-center items-center gap-5 mb-[30px] lg:mb-[60px] w-full max-w-[1000px]">
+                <div class="text-black text-center heading2 font-secondary leading-120 font-semibold"><?= $title ?></div>
+                <div class="text-black-80 text-center text-body-lg font-primary leading-150 font-normal"><?= $description ?></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-10">
+                <?php foreach ($numberList as $index => $item_list):
+                    $img = $item_list['icon']['url'];
+                    $alt = $item_list['icon']['alt'];
+                    $title = $item_list['title'];
+                    $des = $item_list['description'];
+                ?>
+                    <div class="flex flex-col justify-center items-start p-5 xl:p-9 border border-logo-green">
+                        <img src="<?= $img ?>"
+                            alt="<?= $alt ?>"
+                            class="aspect-[40/40] ">
+                        <div class="text-black heading5 font-semibold mt-4 leading-120 font-secondary"><?= $title ?></div>
+                        <div class="text-black-80 font-normal mt-[10px] leading-150 font-primary"><?= $des ?></div>
+                    </div>
+                <?php endforeach; ?>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,15 @@
+{
+  "name": "vo-custom-blocks/search-result",
+  "title": "Search-result",
+  "description": "A custom search-result block - example",
+  "category": "vo-custom-blocks",
+  "icon": "block-default",
+  "keywords": ["search-result"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "search-result.php"
+  },
+  "supports": {
+    "anchor": true
+  }
+}

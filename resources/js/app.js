@@ -4,3 +4,8 @@ import "./_swiper-bundle.min";
 
 /* Import your javascript here! */
 import './common.js'
+import './header.js'
+import './about-section.js'
+import './our-factory-section.js'
+import './sustainability.js'
+import './connect-with-us.js'

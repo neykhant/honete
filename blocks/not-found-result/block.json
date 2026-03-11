@@ -1,0 +1,15 @@
+{
+  "name": "vo-custom-blocks/not-found-result",
+  "title": "Not-found-result",
+  "description": "A custom not-found-result block - example",
+  "category": "vo-custom-blocks",
+  "icon": "block-default",
+  "keywords": ["not-found-result"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "not-found-result.php"
+  },
+  "supports": {
+    "anchor": true
+  }
+}

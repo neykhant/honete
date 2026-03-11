@@ -8,3 +8,23 @@
 @import "fonts.css";
 @import "container.css";
 @import "common.css";
+@import "header.css";
+@import "our-factory-section.css";
+@import "sustainability.css";
+@import "connect-with-us.css";
+@import "footer.css";
+@import "contact-us-form.css";
+
+
+
+html{
+    @apply scroll-smooth;
+}
+
+.btn-primary {
+    @apply py-4 px-7 bg-primary-dark-grey hover:bg-logo-orange text-button text-white hover:text-black cursor-pointer;
+}
+
+.disabled-now {
+    @apply pointer-events-none opacity-20;
+}
