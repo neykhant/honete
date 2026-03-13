@@ -54,20 +54,20 @@ $form_id = !empty(get_field('form_id')) ? get_field('form_id') : '';
                 <div class="order-1 lg:order-2 flex flex-col items-start gap-8 w-full max-w-[720px]">
                     <div class="flex flex-col items-start gap-4">
                         <div class="text-black heading1 font-secondary font-semibold leading-120"><?= $title_form ?></div>
-                        <div class="text-black-80 text-body-md font-primary font-normal leading-150"><?= $description ?></div>
+                        <div class="text-black-80 text-body-md font-primary font-normal leading-150 mb-[32px]"><?= $description ?></div>
                         <?php
-                    if (true) {
-                        gravity_form(
-                            1 ,        // Form ID
-                            false,           // Display title
-                            false,           // Display description
-                            false,           // Display inactive
-                            '',              // Field values (array/string)
-                            true,            // AJAX enabled
-                            1                // Tab index start
-                        );
-                    }
-                    ?>
+                        if (true) {
+                            gravity_form(
+                                1,        // Form ID
+                                false,           // Display title
+                                false,           // Display description
+                                false,           // Display inactive
+                                '',              // Field values (array/string)
+                                true,            // AJAX enabled
+                                1                // Tab index start
+                            );
+                        }
+                        ?>
                     </div>
                 </div>
             </div>

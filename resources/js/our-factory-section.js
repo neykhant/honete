@@ -1,4 +1,6 @@
-window.addEventListener('DOMContentLoaded',function(){
+// window.addEventListener('DOMContentLoaded',function(){
+document.addEventListener("DOMContentLoaded", function () {
+
     var swiper = new Swiper(".hero-slider", {
         autoplay: {
             delay: 3000,

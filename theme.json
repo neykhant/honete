@@ -37,6 +37,11 @@
             "color": "#FFF7F2"
           },
           {
+            "name": "Light Grey",
+            "slug": "light-grey",
+            "color": "#F7F7F7"
+          },
+          {
             "name": "Light Green",
             "slug": "light-green",
             "color": "#F9FFF4"
@@ -55,6 +60,11 @@
             "name": "Black 20",
             "slug": "black-20",
             "color": "#CCCCCC"
+          },
+          {
+            "name": "Black 40",
+            "slug": "black-40",
+            "color": "#999"
           },
           {
             "name": "Black 60",

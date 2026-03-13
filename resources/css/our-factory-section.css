@@ -6,6 +6,7 @@
   @apply opacity-100 bg-logo-orange;
 }
 
+
 .swiper-slide {
   @apply h-[80%] md:h-[90%] lg:h-[95%];
 }

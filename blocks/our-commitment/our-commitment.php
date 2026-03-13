@@ -9,15 +9,17 @@
 $description = !empty(get_field('description')) ? get_field('description') : 'Your text here...';
 $title = !empty(get_field('title')) ? get_field('title') : "";
 $numberList = !empty(get_field('cart_commit_list')) ? get_field('cart_commit_list') : [];
+$bgColor = !empty(get_field('bg_color')) ? get_field('bg_color') : 'bg-light-green';
+$borderColor = !empty(get_field('border_color')) ? get_field('border_color') : 'bg-light-orange';
 
 ?>
-
-<div block-name="our-commitment" class="py-[40px] lg:py-[100px] bg-light-green">
+<!-- bg-light-green -->
+<div block-name="our-commitment" class="py-[40px] lg:py-[100px] <?php echo $bgColor ? $bgColor : 'bg-light-green'; ?> ">
     <div class="container-base">
         <div class="container-md flex flex-col justify-center items-center">
             <div class="flex flex-col justify-center items-center gap-5 mb-[30px] lg:mb-[60px] w-full max-w-[1000px]">
                 <div class="text-black text-center heading2 font-secondary leading-120 font-semibold"><?= $title ?></div>
-                <div class="text-black-80 text-center text-body-lg font-primary leading-150 font-normal"><?= $description ?></div>
+                <div class="text-black-80 text-center text-body-md font-primary leading-150 font-normal"><?= $description ?></div>
             </div>
 
             <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-10">
@@ -27,7 +29,7 @@ $numberList = !empty(get_field('cart_commit_list')) ? get_field('cart_commit_lis
                     $title = $item_list['title'];
                     $des = $item_list['description'];
                 ?>
-                    <div class="flex flex-col justify-center items-start p-5 xl:p-9 border border-logo-green">
+                    <div class="flex flex-col justify-center items-start p-5 xl:p-9 border  <?php echo $borderColor ? $borderColor : 'border-logo-green'; ?> ">
                         <img src="<?= $img ?>"
                             alt="<?= $alt ?>"
                             class="aspect-[40/40] ">

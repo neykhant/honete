@@ -22,14 +22,13 @@ $numberList = !empty(get_field('card_list')) ? get_field('card_list') : [];
                 <div class="relative w-full xl:w-1/2">
                     <div class=" swiper hero-slider aspect-[4/5] md:aspect-[16/10]  xl:h-full xl:aspect-auto">
                         <div class="swiper-wrapper h-full">
-
                             <?php foreach ($slice_list as $index => $item_list):
                                 $img = $item_list['image']['url'];
                                 $alt = $item_list['image']['alt'];
                             ?>
                                 <div class="swiper-slide">
                                     <img src="<?= $img ?>"
-                                    alt="<?= $alt ?>" class="object-cover w-full h-full bg-center" />
+                                    alt="<?= $alt ?>" class="object-cover aspect-[722/575] w-full h-full bg-center" />
                                 </div>
                             <?php endforeach; ?>
                         </div>
