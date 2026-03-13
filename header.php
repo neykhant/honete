@@ -19,7 +19,7 @@
 
 	<?php do_action('vo_header'); ?>
 
-	<div id="content" class="site-content <?= !is_front_page() ? '' : '' ?>">
+	<div id="content" class="site-content mt-[var(--header-height)] <?= !is_front_page() ? '' : '' ?>">
 
 		<?php if ( is_front_page() ) { ?>
 			<!-- Start introduction -->

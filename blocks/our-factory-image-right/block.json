@@ -1,0 +1,15 @@
+{
+  "name": "vo-custom-blocks/our-factory-image-right",
+  "title": "Our-factory-image-right",
+  "description": "A custom our-factory-image-right block - example",
+  "category": "vo-custom-blocks",
+  "icon": "block-default",
+  "keywords": ["our-factory-image-right"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "our-factory-image-right.php"
+  },
+  "supports": {
+    "anchor": true
+  }
+}

@@ -31,6 +31,10 @@ function register_acf_blocks() {
     register_block_type( dirname(__FILE__) . '/sustainable-materials' );
     register_block_type( dirname(__FILE__) . '/our-commitment' );
     register_block_type( dirname(__FILE__) . '/contact-us-form' );
+    register_block_type( dirname(__FILE__) . '/our-factory-page-banner' );
+    register_block_type( dirname(__FILE__) . '/our-factory-image-text' );
+    register_block_type( dirname(__FILE__) . '/our-factory-image-right' );
+    register_block_type( dirname(__FILE__) . '/qualification' );
 }
 // Here we call our register_acf_block() function on init.
 add_action( 'init', 'register_acf_blocks' );
@@ -59,6 +63,10 @@ function allowed_blocks_type($allowed_block_types, $editor_context ) {
         'vo-custom-blocks/sustainable-materials',
         'vo-custom-blocks/our-commitment',
         'vo-custom-blocks/contact-us-form',
+        'vo-custom-blocks/our-factory-page-banner',
+        'vo-custom-blocks/our-factory-image-text',
+        'vo-custom-blocks/our-factory-image-right',
+        'vo-custom-blocks/qualification',
     );
 }
 

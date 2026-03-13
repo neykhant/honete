@@ -11,7 +11,7 @@ $numberList = !empty(get_field('card_list')) ? get_field('card_list') : [];
 ?>
 
 <div block-name="about-card-list" class="bg-[#FFF7F2] py-20 lg:py-[100px] overflow-hidden">
-    <div class="container">
+    <div class="container-base">
         <div class="container-md relative">
             <img src="<?= get_template_directory_uri() ?>/public/images/icons/right-img.svg" alt="about-us-bg" class="absolute -right-[110px] lg:-right-[80px] -top-[250px] lg:-top-[290px] aspect-[539/539] z-10" />
             <img src="<?= get_template_directory_uri() ?>/public/images/icons/left-img.svg" alt="left-bg" class="absolute -left-[62px] -bottom-[250px] lg:-bottom-[360px] z-10 opacity-100 aspect-[539/539]" />

@@ -1,17 +1,18 @@
-window.addEventListener('DOMContentLoaded', function() {
-  const container = document.getElementById('image-row');
-  const prevBtn = document.getElementById('prev-btn');
-  const nextBtn = document.getElementById('next-btn');
+window.addEventListener("DOMContentLoaded", function () {
+  const container = document.getElementById("image-row");
+  const prevBtn = document.getElementById("prev-btn");
+  const nextBtn = document.getElementById("next-btn");
 
-  const imgs = container.querySelectorAll('img');
-  const scrollAmount = 350; 
+  const imgs = container?.querySelectorAll("img");
+  const scrollAmount = 350;
+  if (!imgs) return;
 
   let imagesLoaded = 0;
-  imgs.forEach(img => {
+  imgs.forEach((img) => {
     if (img.complete) {
       imagesLoaded++;
     } else {
-      img.addEventListener('load', () => {
+      img.addEventListener("load", () => {
         imagesLoaded++;
         if (imagesLoaded === imgs.length) updateButtons();
       });
@@ -20,15 +21,15 @@ window.addEventListener('DOMContentLoaded', function() {
 
   if (imagesLoaded === imgs.length) updateButtons();
 
-  prevBtn.addEventListener('click', () => {
-    container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+  prevBtn.addEventListener("click", () => {
+    container.scrollBy({ left: -scrollAmount, behavior: "smooth" });
   });
 
-  nextBtn.addEventListener('click', () => {
-    container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+  nextBtn.addEventListener("click", () => {
+    container.scrollBy({ left: scrollAmount, behavior: "smooth" });
   });
 
-  container.addEventListener('scroll', updateButtons);
+  container.addEventListener("scroll", updateButtons);
 
   function updateButtons() {
     const maxScrollLeft = container.scrollWidth - container.clientWidth;
@@ -37,5 +38,3 @@ window.addEventListener('DOMContentLoaded', function() {
     nextBtn.disabled = container.scrollLeft >= maxScrollLeft - 1;
   }
 });
-
-

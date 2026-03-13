@@ -1,3 +1,80 @@
-.gf_browser_chrome.gform_wrapper.gform-theme.gform-theme--foundation.gform-theme--framework.gform-theme--orbital{
-    @apply !w-full;
+.gf_browser_chrome.gform_wrapper.gform-theme.gform-theme--foundation.gform-theme--framework.gform-theme--orbital {
+  @apply !w-full;
+}
+
+.gform-footer.gform_footer.top_label .gform_button.button {
+  @apply !py-4 !px-[28px] hover:!text-black hover:!bg-logo-orange transition-all duration-300 !bg-primary-dark-grey !text-white !font-semibold !leading-100 !text-button !font-secondary;
+}
+
+.gform-field-label.gform-field-label--type-inline > a {
+  @apply !underline-offset-2 !underline !decoration-1 !decoration-black-80;
+}
+
+.gform-field-label.gform-field-label--type-inline {
+  @apply !text-body-md !font-normal !leading-150 !text-black-80 !mb-5 !font-primary;
+}
+
+.ginput_container.ginput_container_text input[type="text"],
+.ginput_container.ginput_container_phone input[type="tel"],
+.ginput_container.ginput_container_email input[type="email"],
+.ginput_container.ginput_container_textarea textarea {
+  @apply focus:!outline-none focus:!ring-1 focus:!ring-primary-orange !text-body-md  !font-normal !leading-150
+    !text-black-80 !h-[45px] !font-primary focus:!ring-offset-0 !transition-all !duration-300 focus:!shadow-none border border-black-20 rounded-[4px];
+}
+
+.gfield.gfield--type-textarea .gfield_label.gform-field-label,
+.gfield.gfield--type-text .gfield_label.gform-field-label,
+.gfield.gfield--type-phone .gfield_label.gform-field-label,
+.gfield.gfield--type-email .gfield_label.gform-field-label {
+  @apply !text-body-md !font-normal !leading-150 !text-black-80  !mb-2 !font-primary;
+}
+
+.ginput_container.ginput_container_text input[type="text"]::placeholder,
+.ginput_container.ginput_container_phone input[type="tel"]::placeholder,
+.ginput_container.ginput_container_email input[type="email"]::placeholder,
+.ginput_container.ginput_container_textarea textarea::placeholder {
+  @apply !text-black-60 !text-body-md !opacity-50 !font-normal !leading-150 !font-primary;
+}
+/* Last Name * */
+
+.gfield_label.gform-field-label .gfield_required::before {
+  @apply !content-['*'] !text-red-400 !ml-1 !text-body-md !font-normal !leading-150 !font-primary;
+}
+
+.gfield_label.gform-field-label
+  .gfield_required
+  .gfield_required.gfield_required_text {
+  @apply !hidden;
+}
+
+.gfield_label.gform-field-label .gfield_required {
+  @apply !font-[0px] !relative;
+}
+
+.ginput_container.ginput_container_checkbox
+  .gfield_checkbox
+  .gchoice
+  .gfield-choice-input {
+  @apply focus:!outline-none focus:!shadow-none !rounded-[4px]
+    !border !border-black-40;
+}
+
+.ginput_container.ginput_container_checkbox
+  .gfield_checkbox
+  .gchoice
+  .gfield-choice-input {
+  @apply checked:!bg-logo-orange;
+}
+
+.ginput_container.ginput_container_checkbox
+  .gfield_checkbox
+  .gchoice
+  .gfield-choice-input::before {
+  @apply !text-white;
+}
+
+.gform-body.gform_body
+  .gform_fields.top_label.form_sublabel_below.description_below.validation_below {
+  column-gap: 20px !important;
+  row-gap: 20px !important;
 }

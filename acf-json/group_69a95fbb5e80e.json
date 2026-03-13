@@ -270,6 +270,44 @@
             "append": ""
         },
         {
+            "key": "field_69b3be689fe48",
+            "label": "footer_cookie_description",
+            "name": "footer_cookie_description",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 0
+        },
+        {
+            "key": "field_69b3be7a9fe49",
+            "label": "footer_cookie_button",
+            "name": "footer_cookie_button",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "allow_in_bindings": 0
+        },
+        {
             "key": "field_69ae9eb6caa5d",
             "label": "404",
             "name": "",
@@ -396,5 +434,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1773053257
+    "modified": 1773387426
 }
