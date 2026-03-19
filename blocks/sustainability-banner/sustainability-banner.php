@@ -16,8 +16,8 @@ $description = !empty(get_field('description')) ? get_field('description') : 'Yo
     <div class="container-base lg:!pl-[0]">
         <div class="container-lg lg:!pl-0">
             <!-- <div class="flex flex-col xl:flex-row justify-center items-center gap-[100px] "> -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-[50px] lg:gap-[60px] 4xl:gap-[80px]">
-                <img class="w-full h-full aspect-[960/700]" src="<?= esc_url($image['url']) ?>"
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-[50px] lg:gap-[60px] 4xl:gap-[100px]">
+                <img class="w-full h-full aspect-[960/700] object-cover" src="<?= esc_url($image['url']) ?>"
                     alt="<?= esc_attr($image['alt'] ?? '') ?>">
                 <div class="flex flex-col py-[30px] xl:py-0  justify-center items-start gap-[10px]">
                     <div class="heading1 text-black font-semibold leading-120 font-secondary"><?= $title ?></div>
@@ -26,5 +26,12 @@ $description = !empty(get_field('description')) ? get_field('description') : 'Yo
             </div>
         </div>
     </div>
-
+    <div class="py-5 w-full bg-light-grey">
+        <!-- md:w-[45%] 6xl:w-[43%] -->
+        <div class="container-base">
+            <div class="container-md">
+                <?php my_custom_breadcrumbs(); ?>
+            </div>
+        </div>
+    </div>
 </div>

@@ -15,7 +15,7 @@ $description = !empty(get_field('description')) ? get_field('description') : 'Yo
 <div block-name="our-factory-page-banner" class="">
     <div class="container-base lg:!pl-0">
         <div class="container-md lg:!pl-0">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-[40px] xl:gap-[50px] 4xl:gap-[80px]">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-[30px] xl:gap-[50px] 4xl:gap-[80px]">
                 <img class=" aspect-[960/700] w-full" src="<?= esc_url($image['url']) ?>"
                     alt="<?= esc_attr($image['alt'] ?? '') ?>">
                 <div class="flex bg-white flex-col items-start justify-center gap-[10px]  ">

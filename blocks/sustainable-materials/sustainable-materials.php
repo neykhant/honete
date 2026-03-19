@@ -11,7 +11,7 @@ $title = !empty(get_field('title')) ? get_field('title') : "";
 
 ?>
 
-<div block-name="sustainable-materials" class="py-[30px] lg:py-[100px]">
+<div block-name="sustainable-materials" class="py-[50px] lg:py-[100px]">
     <div class="container-base">
         <div class="container-md">
             <div class="flex justify-center items-center mb-[30px] 3xl:mb-[60px]">
@@ -24,10 +24,10 @@ $title = !empty(get_field('title')) ? get_field('title') : "";
                     $title = $item_list['title'];
                     $des = $item_list['description'];
                 ?>
-                    <div class="flex flex-col justify-center items-start">
+                    <div class="flex flex-col justify-center items-center lg:items-start">
                         <img src="<?= $img ?>"
                             alt="<?= $alt ?>"
-                            class="aspect-[760/340] ">
+                            class="aspect-[760/340] w-full">
                         <div class="mt-5 heading1 text-black font-semibold leading-120 font-secondary"><?= $title ?></div>
                         <div class="mt-[10px] text-body-md text-black-80 font-primary leading-150 font-normal"><?= $des ?></div>
 

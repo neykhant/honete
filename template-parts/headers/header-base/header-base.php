@@ -54,7 +54,7 @@ $header_contact_us = !empty(get_field('header_contact_us', 'option')) ? get_fiel
 
                   <!-- //for search dropdown -->
                   <div class="fixed search-dropdown z-[99999] w-full left-0 border-t border-black-20 right-0
-                           top-[95px] flex transition-all duration-300 translate-y-[-300px]
+                           top-[92px] flex transition-all duration-300 translate-y-[-300px]
                            search-dropdown bg-white py-5 lg:py-10 px-[5%] lg:px-[8%] xl:px-[10.814%] 3xl:px-[12%]  justify-between items-center">
                      <input type="text" name="s" id="header-search-input" placeholder="Type here to search..."
                         class="dropdown-search pb-[10px] border-b border-b-black-60 w-full focus:outline-none text-black-40 text-body-lg font-primary font-normal  leading-150 bg-cold-white"
@@ -131,3 +131,12 @@ $header_contact_us = !empty(get_field('header_contact_us', 'option')) ? get_fiel
       </div>
    </div>
 </header>
+
+<div class="fixed bg-black cursor-pointer z-[991] hover:scale-105 hover:bg-logo-orange transition-all 
+duration-300 shadow-[0_0_9.1px_0_rgba(0,0,0,0.15)] w-[68px] h-[68px] rounded-[100px]
+right-[40px] bottom-[40px]">
+   <div class="relative w-full h-full">
+      <img src="<?= get_template_directory_uri() ?>/public/images/icons/msg-img.svg"
+         alt="msg-f" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2  aspect-[27/27] ">
+   </div>
+</div>

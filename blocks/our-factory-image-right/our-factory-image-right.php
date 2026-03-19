@@ -20,7 +20,7 @@ $slice_list = !empty(get_field('image_list')) ? get_field('image_list') : [];
 <div block-name="our-factory-image-right" class="py-[50px] lg:py-[100px]">
     <div class="container-base">
         <div class="container-md">
-            <div class="flex flex-col xl:flex-row justify-between items-center gap-20 our-factory-image-wrapper">
+            <div class="flex flex-col xl:flex-row justify-between items-center gap-5 lg:gap-10 3xl:gap-20 our-factory-image-wrapper">
 
                 <div class="w-full xl:w-1/2">
                     <div class="flex flex-col items-start justify-center gap-5 ">

@@ -163,3 +163,39 @@ function theme_support_custom_blocks( $block_categories, $editor_context ) {
 }
 
 add_filter( 'block_categories_all', 'theme_support_custom_blocks', 10, 2 );
+
+
+function my_custom_breadcrumbs() {
+  if ( is_front_page() ) {
+    return;  // optionally skip on homepage
+  }
+
+  echo '<nav class="breadcrumbs  event-breadcrumb font-primary text-black-80 font-normal leading-150 text-body-md flex items-center flex-wrap">';
+  echo '<a class=" hover:text-black transition-all duration-300" href="' . esc_url( home_url() ) . '">' . esc_html__( 'Home', 'your-text-domain' ) . '</a>';
+
+  if ( is_category() || is_single() ) {
+    $cats = get_the_category();
+    if ( ! empty($cats) ) {
+      $cat = $cats[0];
+      echo '  <a href="' . esc_url( get_category_link($cat->term_id) ) . '">' . esc_html($cat->name) . '</a>';
+    }
+    if ( is_single() ) {
+    //   echo '  ' . get_the_title();
+	//   echo '<div>' . get_the_title() . '</div>';
+    }
+  }
+  elseif ( is_page() ) {
+    // show parent pages if hierarchical
+    global $post;
+    if ( $post->post_parent ) {
+      $ancestors = array_reverse( get_post_ancestors( $post->ID ) );
+      foreach ( $ancestors as $ancestor_id ) {
+        echo '  <a href="' . get_permalink( $ancestor_id ) . '">' . get_the_title( $ancestor_id ) . '</a>';
+      }
+    }
+    // echo '  ' . get_the_title();
+	  echo '<div class="text-primary-orange text-body-md font-normal leading-150 font-primary">' . get_the_title() . '</div>';
+  }
+
+  echo '</nav>';
+}

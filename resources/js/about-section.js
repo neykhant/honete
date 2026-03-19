@@ -1,15 +1,13 @@
-window.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {
   const counters = document.querySelectorAll(".count-number");
   const speed = 200;
-
   const animate = (counter) => {
-    const target = +counter.getAttribute("data-target");
+    const target = +counter.getAttribute("data-target") || 0;
     const count = +counter.innerText;
     const increment = target / speed;
-
     if (count < target) {
       counter.innerText = Math.ceil(count + increment);
-      setTimeout(() => animate(counter), 10);
+      setTimeout(() => animate(counter), 20);
     } else {
       counter.innerText = target;
     }
@@ -24,8 +22,10 @@ window.addEventListener("DOMContentLoaded", function () {
         }
       });
     },
-    { threshold: 1.0 },
+    { threshold: 0.5 },
   );
-
-  counters.forEach((c) => observer.observe(c));
+  counters.forEach((counter) => {
+    counter.innerText = 0; //reset start value
+    observer.observe(counter);
+  });
 });

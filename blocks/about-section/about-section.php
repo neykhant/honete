@@ -75,7 +75,8 @@ $numberList = !empty(get_field('counter_list')) ? get_field('counter_list') : []
                                 <div class="flex flex-col">
                                     <div class="text-eyebrow text-logo-orange uppercase"><?= $title ?></div>
                                     <div class="display1 text-white py-2">
-                                        <span class="count-number" data-target="<?= $num ?>"><?= $num ?></span><span><?= $sign ?></span>
+                                        <span data-target="<?= $num ?>" class="count-number" ><?= $num ?></span>
+                                        <span><?= $sign ?></span>
                                     </div>
                                     <div class="text-body-lg text-white"><?= $unit ?></div>
                                 </div>
