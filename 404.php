@@ -16,9 +16,6 @@ $title = !empty(get_field('not_found_title', 'options')) ? get_field('not_found_
 $description = !empty(get_field('not_found_description', 'options')) ? get_field('not_found_description', 'options') : 'Your text here...';
 // $back = get_field('back_to_home', 'options');
 
-// echo '<script>';
-// echo 'console.log("mmm434m66", ' . json_encode($back) . ');';
-// echo '</script>';
 
 
 ?>

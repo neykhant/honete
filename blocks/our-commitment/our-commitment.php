@@ -14,7 +14,7 @@ $borderColor = !empty(get_field('border_color')) ? get_field('border_color') : '
 
 ?>
 <!-- bg-light-green -->
-<div block-name="our-commitment" class="py-[40px] lg:py-[100px] <?php echo $bgColor ? $bgColor : 'bg-light-green'; ?> ">
+<div block-name="our-commitment" class="py-[50px] lg:py-[100px] <?php echo $bgColor ? $bgColor : 'bg-light-green'; ?> ">
     <div class="container-base">
         <div class="container-md flex flex-col justify-center items-center">
             <div class="flex flex-col justify-center items-center gap-5 mb-[30px] lg:mb-[60px] w-full max-w-[1000px]">
@@ -22,7 +22,7 @@ $borderColor = !empty(get_field('border_color')) ? get_field('border_color') : '
                 <div class="text-black-80 text-center text-body-md font-primary leading-150 font-normal"><?= $description ?></div>
             </div>
 
-            <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-10">
+            <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-10">
                 <?php foreach ($numberList as $index => $item_list):
                     $img = $item_list['icon']['url'];
                     $alt = $item_list['icon']['alt'];

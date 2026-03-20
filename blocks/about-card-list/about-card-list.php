@@ -10,7 +10,7 @@ $numberList = !empty(get_field('card_list')) ? get_field('card_list') : [];
 
 ?>
 
-<div block-name="about-card-list" class="bg-[#FFF7F2] py-20 lg:py-[100px] overflow-hidden">
+<div block-name="about-card-list" class="bg-[#FFF7F2] py-[50px] lg:py-[100px] overflow-hidden">
     <div class="container-base">
         <div class="container-md relative">
             <img src="<?= get_template_directory_uri() ?>/public/images/icons/right-img.svg" alt="about-us-bg" class="absolute -right-[110px] lg:-right-[80px] -top-[250px] lg:-top-[290px] aspect-[539/539] z-10" />
@@ -23,7 +23,7 @@ $numberList = !empty(get_field('card_list')) ? get_field('card_list') : [];
                     $title = $item_list['title'];
                     $des = $item_list['description'];
                 ?>
-                    <div class="bg-[#fff] relative z-[99] px-10 py-10 lg:py-20 flex flex-col gap-5 lg:gap-6">
+                    <div class="bg-[#fff] relative z-[99] px-5 lg:px-10 py-10 lg:py-20 flex flex-col gap-5 lg:gap-6">
                         <div><img src="<?= $img ?>"
                                 alt="<?= $alt ?>"
                                 class="aspect-[55/60]"></div>

@@ -77,7 +77,7 @@ $popup_description = get_field('footer_cookie_description', 'options') ?? null;
 
 <div
     class="fixed md:right-10 backdrop-blur-[2px] bg-white shadow-[0_0_11px_0_rgba(0,0,0,0.15)]
-     right-5 md:bottom-10 bottom-5 w-full sm:max-w-[400px] max-w-[85%] p-6 lg:p-8 rounded z-[13] cookie-popup ">
+     right-5 md:bottom-10 bottom-5 w-full sm:max-w-[400px] max-w-[85%] p-6 lg:p-8 rounded z-[99] cookie-popup ">
     <div class="w-full ">
         <div
             class="text-black-80 font-normal text-body-md font-primary leading-150
@@ -99,3 +99,4 @@ $popup_description = get_field('footer_cookie_description', 'options') ?? null;
         </div>
     </div>
 </div>
+

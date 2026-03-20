@@ -1,0 +1,7 @@
+.breadcrumbs.event-breadcrumb > a {
+    @apply relative opacity-50 pr-5;
+}
+
+.breadcrumbs.event-breadcrumb > a::before {
+  @apply content-["/"] text-black absolute top-0 right-0 pr-[10px];
+}
