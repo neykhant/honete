@@ -1,0 +1,91 @@
+.swiper.mySwiper-detail::before {
+  /* @apply !w-[26px] !h-[16px];
+  content: "" !important;
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="17" viewBox="0 0 20 17" fill="none"><path d="M8.00834 0.246278L1.0987e-06 8.29628L8.00833 16.3463C8.08066 16.4413 8.17255 16.5196 8.27778 16.576C8.38301 16.6323 8.49912 16.6655 8.61826 16.6731C8.7374 16.6807 8.85678 16.6626 8.96832 16.62C9.07986 16.5775 9.18096 16.5115 9.26477 16.4264C9.34858 16.3414 9.41315 16.2394 9.4541 16.1273C9.49505 16.0151 9.51143 15.8955 9.50212 15.7765C9.49282 15.6575 9.45805 15.5418 9.40018 15.4374C9.3423 15.333 9.26267 15.2422 9.16667 15.1713L3.175 9.12961L19.1167 9.12961C19.3377 9.12961 19.5496 9.04182 19.7059 8.88554C19.8622 8.72926 19.95 8.51729 19.95 8.29628C19.95 8.07527 19.8622 7.8633 19.7059 7.70702C19.5496 7.55074 19.3377 7.46295 19.1167 7.46295L3.175 7.46294L9.16667 1.42128C9.32248 1.26436 9.40958 1.05197 9.4088 0.830832C9.40802 0.609695 9.31942 0.397926 9.1625 0.242111C9.00558 0.0862954 8.79319 -0.000799933 8.57206 -1.98567e-05C8.35092 0.000762127 8.13915 0.0893584 7.98334 0.246278L8.00834 0.246278Z" fill="%23626262"/></svg>') !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 24px 24px !important; */
+}
+
+.product-detail-swipper {
+
+  .swiper-button-next::after {
+    content: "" !important;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="26" viewBox="0 0 16 26" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M-4.19629e-07 3.2L9.6 12.8L-2.93741e-06 22.4L3.2 25.6L16 12.8L3.2 4.19629e-07L-4.19629e-07 3.2Z" fill="%23ED7D31"/></svg>');
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 24px 24px !important;
+    @apply !w-5 !h-5 lg:!w-[25px] lg:!h-[25px];
+
+  }
+
+
+  .swiper-button-prev::after {
+    content: "" !important;
+    background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="26" viewBox="0 0 16 26" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M16 22.4001L6.4 12.8001L16 3.2001L12.8 9.71349e-05L5.59506e-07 12.8001L12.8 25.6001L16 22.4001Z" fill="%23ED7D31"/></svg>');
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 24px 24px !important;
+    @apply !w-5 !h-5 lg:!w-[25px] lg:!h-[25px];
+    
+  }
+
+  /* .swiper-button-next {
+    @apply relative ;
+  } */
+
+  .swiper-button-next::after {
+    /* @apply text-[0px]; */
+  }
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    @apply absolute shadow-[0_0_8px_0_rgba(0,0,0,0.15)] !bottom-[7%] 2xl:!bottom-[5%] lg:!bottom-[3%] 
+    !top-auto z-[9] bg-light-orange rounded-full !w-[30px] !h-[30px] lg:!w-[36px] lg:!h-[36px] 3xl:!w-[56px] 3xl:!h-[56px] flex items-center justify-center cursor-pointer;
+  }
+
+  .swiper-wrapper {
+    @apply flex relative z-50 w-full !h-auto;
+  }
+
+  .swiper {
+  }
+
+  .swiper-slide {
+  }
+
+  .slider1-wrapper > .swiper-slide img {
+    @apply block object-cover aspect-[740/416];
+  }
+
+  .swiper {
+    width: 100%;
+  }
+
+  .swiper-slide {
+    background-size: cover;
+    background-position: center;
+  }
+
+  .mySwiper2 {
+    @apply w-full lg:max-h-[427px];
+  }
+
+  .mySwiper-detail {
+    @apply pt-[10px] lg:pt-5;
+  }
+
+  .mySwiper-detail .swiper-slide {
+    width: 25%;
+    height: 100%;
+    opacity: 0.4;
+  }
+
+  .mySwiper-detail .swiper-slide-thumb-active {
+    opacity: 1;
+  }
+
+  .slider2-wrapper > .swiper-slide img {
+    @apply aspect-[114/114] object-cover;
+  }
+}

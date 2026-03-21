@@ -1,0 +1,15 @@
+{
+  "name": "vo-custom-blocks/product-detail",
+  "title": "Product-detail",
+  "description": "A custom product-detail block - example",
+  "category": "vo-custom-blocks",
+  "icon": "block-default",
+  "keywords": ["product-detail"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "product-detail.php"
+  },
+  "supports": {
+    "anchor": true
+  }
+}

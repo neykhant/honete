@@ -7,11 +7,10 @@
   --container-sm: 1360;
   --container-xs: 1360;
 
-  --container-md-px: 8.510%;
-  /* --container-md-px: 8.5106383%; */
+  --container-md-px: 8.51%;
+  --container-sm-px: 13.814%;
   --container-xs-px: 13.814%;
   --container-lg-px: 4%;
- 
 }
 
 .container-base {
@@ -31,8 +30,11 @@
     padding: 0 var(--container-md-px);
   }
 }
-@media screen(md) {
-  
+
+@media screen(sm) {
+  .container-sm {
+    padding: 0 var(--container-sm-px);
+  }
 }
 
 @media screen(xs) {
