@@ -15,8 +15,8 @@ $header_contact_us = !empty(get_field('header_contact_us', 'option')) ? get_fiel
 <header id="header" x-header :class="$store.header.isScrollDown ? 'scrolled-down' : 'scrolled-up'">
    <div id="site-header" class="z-[9999]  top-0 fixed w-full bg-[#fff]">
       <div class="bg-logo-orange  h-[10px] w-full"></div>
-      <div class="container-base  ">
-         <div class="container-md border-b border-b-black-20">
+      <div class="container-base border-b border-b-black-20 ">
+         <div class="container-md ">
             <div class="flex items-center justify-between py-4">
                <a href="<?php echo home_url(); ?>" class=" flex  justify-center items-center">
                   <img src="<?= esc_url($header_image['url']) ?>"

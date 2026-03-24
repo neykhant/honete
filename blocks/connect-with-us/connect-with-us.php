@@ -13,7 +13,7 @@ $image = !empty(get_field('image')) ? get_field('image') : [];
 ?>
 
 <div block-name="connect-us-home" class="bg-black text-white">
-    <section slice-name="connect" id="connect" class="py-20 lg:py-100 scroll-mt-20 aspect-[1920/2000] md:aspect-[1920/700] lg:aspect-[1920/400] relative bg-cover bg-center">
+    <section slice-name="connect-bottom-section" id="connect" class="py-20 lg:py-100 scroll-mt-20 aspect-[1920/2000] md:aspect-[1920/700] lg:aspect-[1920/400] relative bg-cover bg-center">
         <div class="container-base absolute inset-0 h-full z-20">
             <div class="container-md h-full">
                 <div class="flex h-full ">

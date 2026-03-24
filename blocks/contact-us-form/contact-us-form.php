@@ -12,12 +12,10 @@ $description = !empty(get_field('form_description')) ? get_field('form_descripti
 $title_form = !empty(get_field('form_title')) ? get_field('form_title') : "";
 $success_title = !empty(get_field('success_title')) ? get_field('success_title') : "";
 $success_description = !empty(get_field('success_description')) ? get_field('success_description') : 'Your text here...';
-$form_id = !empty(get_field('form_id')) ? get_field('form_id') : '';
+$form_id = !empty(get_field('contact_form_id')) ? get_field('contact_form_id') : '';
 ?>
 
-<?php if ($form_id): ?>
-    <?php echo do_shortcode('[gravityform id="' . $form_id . '" ajax="true"]'); ?>
-<?php endif; ?>
+
 
 
 <div block-name="contact-us-form" class="py-[40px] lg:py-[100px]">
@@ -90,7 +88,7 @@ $form_id = !empty(get_field('form_id')) ? get_field('form_id') : '';
                         <?php
                         if (true) {
                             gravity_form(
-                                1,        // Form ID
+                                $form_id,        // Form ID
                                 false,           // Display title
                                 false,           // Display description
                                 false,           // Display inactive
@@ -152,8 +150,8 @@ $form_id = !empty(get_field('form_id')) ? get_field('form_id') : '';
 
             if (message) {
                 hasTriggered = true; // 🔒 lock it
-                console.log("sdf8888888");
-                alert('Success!');
+                // console.log("sdf8888888");
+                // alert('Success!');
                 openPopup();
             }
         });
