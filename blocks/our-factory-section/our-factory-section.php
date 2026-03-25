@@ -10,15 +10,15 @@ $title = !empty(get_field('title')) ? get_field('title') : 'Your text here...';
 $description = !empty(get_field('description')) ? get_field('description') : 'Your text here...';
 $button = !empty(get_field('button')) ? get_field('button') : null;
 
-$slice_list = !empty(get_field('slice_list')) ? get_field('slice_list') : 'Your text here...';
+$slice_list = !empty(get_field('slice_list')) ? get_field('slice_list') : [];
 $numberList = !empty(get_field('card_list')) ? get_field('card_list') : [];
 
 ?>
 
-<section block-name="our-factory" id="our-factory" class="py-20 lg:py-100 scroll-mt-10 bg-light-orange overflow-hidden">
+<section block-name="our-factory-section" id="our-factory" class="py-5 lg:py-10 2xl:py-20 6xl:py-100 scroll-mt-10 bg-light-orange overflow-hidden">
     <div class="container-base">
         <div class="container-md">
-            <div class="flex flex-col xl:flex-row gap-10 xl:gap-20">
+            <div class="flex flex-col xl:flex-row gap-6 2xl:gap-12 5xl:gap-20">
                 <div class="relative w-full xl:w-1/2">
                     <div class=" swiper hero-slider aspect-[4/5] md:aspect-[16/10]  xl:h-full xl:aspect-auto">
                         <div class="swiper-wrapper h-full">
@@ -49,7 +49,7 @@ $numberList = !empty(get_field('card_list')) ? get_field('card_list') : [];
                         $link_title = $button['title'];
                         $link_target = $button['target'] ? $button['target'] : '_self'; ?>
                         <a href="<?= $link_url ?>" target="<?= $link_target ?>"
-                            class="inline-block btn-primary my-10"><?= $link_title ?>
+                            class="inline-block btn-primary my-4 lg:my-6 3xl:my-10"><?= $link_title ?>
                         </a>
                     <?php endif; ?>
 

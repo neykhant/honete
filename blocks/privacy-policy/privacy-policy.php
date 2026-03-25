@@ -13,7 +13,7 @@ $numberList = !empty(get_field('text_list')) ? get_field('text_list') : [];
 
 ?>
 
-<div block-name="privacy-policy" class="py-20 lg:py-[100px]">
+<div block-name="privacy-policy" class="py-5 lg:py-10 2xl:py-20 6xl:py-100">
     <div class="container-base">
         <div class="container-xs flex justify-center items-center">
             <div class="max-w-[1000px] flex flex-col gap-10 w-full ">

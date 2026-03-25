@@ -203,6 +203,37 @@
                     "prepend": "",
                     "append": "",
                     "parent_repeater": "field_69aaa0136f874"
+                },
+                {
+                    "key": "field_69c5f80febe08",
+                    "label": "checked_title",
+                    "name": "checked_title",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "email": "email",
+                        "phone": "phone",
+                        "location": "location"
+                    },
+                    "default_value": false,
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "allow_in_bindings": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "create_options": 0,
+                    "save_options": 0,
+                    "parent_repeater": "field_69aaa0136f874"
                 }
             ]
         },
@@ -232,7 +263,7 @@
             "label": "footer_privacy_policy",
             "name": "footer_privacy_policy",
             "aria-label": "",
-            "type": "text",
+            "type": "link",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -241,19 +272,15 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
-            "maxlength": "",
-            "allow_in_bindings": 0,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "return_format": "array",
+            "allow_in_bindings": 0
         },
         {
             "key": "field_69ab8ebd044ce",
             "label": "footer_term_of_use",
             "name": "footer_term_of_use",
             "aria-label": "",
-            "type": "text",
+            "type": "link",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -262,12 +289,8 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
-            "maxlength": "",
-            "allow_in_bindings": 0,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "return_format": "array",
+            "allow_in_bindings": 0
         },
         {
             "key": "field_69b3be689fe48",
@@ -295,7 +318,7 @@
             "label": "footer_cookie_button",
             "name": "footer_cookie_button",
             "aria-label": "",
-            "type": "link",
+            "type": "text",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -304,8 +327,12 @@
                 "class": "",
                 "id": ""
             },
-            "return_format": "array",
-            "allow_in_bindings": 0
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         },
         {
             "key": "field_69ae9eb6caa5d",
@@ -434,5 +461,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1773387426
+    "modified": 1774581987
 }

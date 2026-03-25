@@ -15,7 +15,7 @@ $numberList = !empty(get_field('image_list')) ? get_field('image_list') : [];
 
 ?>
 
-<section block-name="sustainability" id="sustainability" class="py-20 lg:py-100 scroll-mt-10 bg-light-green overflow-hidden">
+<section block-name="sustainability-section" id="sustainability" class="py-5 lg:py-10 2xl:py-20 6xl:py-100 scroll-mt-10 bg-light-green overflow-hidden">
     <div class="container-base lg:!pr-0">
         <div class="container-md lg:!pr-0">
             <div class="flex flex-col lg:flex-row gap-10 lg:gap-20">

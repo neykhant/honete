@@ -13,10 +13,10 @@ $image_description = !empty(get_field('image_description')) ? get_field('image_d
 
 ?>
 
-<section block-name="about-page-banner" class="py-[50px] lg:py-[100px]">
+<section block-name="about-page-banner" class="py-5 lg:py-10 2xl:py-20 6xl:py-100">
     <div class="container-base">
         <div class="container-md ">
-            <div class="flex flex-col gap-10 lg:gap-[60px]">
+            <div class="flex flex-col gap-5 2xl:gap-10 5xl:gap-[60px]">
                 <div class="flex  flex-col gap-5">
                     <div class="text-black text-center heading1 font-secondary font-semibold leading-120"><?= $title ?></div>
                     <div class="text-black-80 text-body-lg font-primary font-normal leading-150"><?= $description ?></div>

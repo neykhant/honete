@@ -55,7 +55,7 @@ $slice_list = !empty(get_field('image_list')) ? get_field('image_list') : [];
                         <?php endforeach; ?>
                     </div>
                 </div>
-                <div class="mySwipers swiper w-full xl:!w-1/2  !aspect-[740/640] xl:!h-full">
+                <!-- <div class="mySwipers swiper w-full xl:!w-1/2  !aspect-[740/640] xl:!h-full">
                     <div class="swiper-wrapper h-full">
                         <?php foreach ($slice_list as $index => $item_list):
                             $img = $item_list['image']['url'];
@@ -68,7 +68,7 @@ $slice_list = !empty(get_field('image_list')) ? get_field('image_list') : [];
                         <?php endforeach; ?>
                     </div>
                     <div class="swiper-pagination "></div>
-                </div>
+                </div> -->
             </div>
         </div>
     </div>

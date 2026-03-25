@@ -9,11 +9,24 @@
 $text = !empty(get_field('text')) ? get_field('text') : 'Your text here...';
 
 ?>
-
-<div block-name="product-detail" class="py-[50px] lg:py-[100px]">
+<div class="py-5 w-full bg-light-grey">
     <div class="container-base">
         <div class="container-md">
-            <div class="grid grid-cols-1 gap-5 lg:gap-10 3xl:gap-20 lg:grid-cols-2 lg:mt-20">
+            <?php my_custom_breadcrumbs(); ?>
+        </div>
+    </div>
+</div>
+<div block-name="product-detail" class="py-5 lg:py-10 2xl:py-20 6xl:py-100">
+    <div class="container-base">
+        <div class="container-md">
+            <button class="text-black-80 hover:text-primary-orange group transition-all duration-300 flex justify-between items-center text-center text-button font-secondary font-semibold leading-100" onclick="history.back()">
+                <svg class="group-hover:text-primary-orange transition-all duration-300 text-[#333333]" xmlns="http://www.w3.org/2000/svg" width="6" height="10" viewBox="0 0 6 10" fill="none">
+                    <path d="M4.75526 5.13954e-05L-0.000571789 4.75589L4.75526 9.51172L5.93359 8.33339L2.35609 4.75589L5.93359 1.17839L4.75526 5.13954e-05Z"
+                     fill="currentColor" />
+                </svg>
+                <span class="ml-[10px]">Back</span>
+            </button>
+            <div class="grid grid-cols-1 gap-5 lg:gap-10 3xl:gap-20 lg:grid-cols-2 lg:mt-5 3xl:mt-10 6xl:mt-20">
                 <div class="product-detail-swipper h-auto max-h-max relative">
                     <div style="--swiper-navigation-color: #ED7D31; --swiper-pagination-color: #ED7D31" class="swiper mySwiper2">
                         <div class="swiper-wrapper slider1-wrapper">
@@ -135,7 +148,7 @@ $text = !empty(get_field('text')) ? get_field('text') : 'Your text here...';
                     </div>
                 </div>
             </div>
-            <div class="py-[50px] lg:py-[100px]">
+            <div class="pt-5 lg:pt-10 2xl:pt-20 6xl:pt-100">
                 <div class="text-black heading3 font-secondary font-semibold mb-10 text-center leading-120">You Might Also Like</div>
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-[60px]">
                     <div class="flex overflow-hidden group flex-col items-center gap-5 cursor-pointer">
@@ -178,5 +191,3 @@ $text = !empty(get_field('text')) ? get_field('text') : 'Your text here...';
         },
     });
 </script>
-
-

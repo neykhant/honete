@@ -37,7 +37,7 @@
   .swiper-button-next::after {
     /* @apply text-[0px]; */
   }
-
+/* 
   .swiper-button-next,
   .swiper-button-prev {
     @apply absolute shadow-[0_0_8px_0_rgba(0,0,0,0.15)] !bottom-[7%] 2xl:!bottom-[5%] lg:!bottom-[3%] 
@@ -87,5 +87,5 @@
 
   .slider2-wrapper > .swiper-slide img {
     @apply aspect-[114/114] object-cover;
-  }
+  } */
 }

@@ -10,7 +10,7 @@ $text = !empty(get_field('text')) ? get_field('text') : 'Your text here...';
 
 ?>
 
-<div block-name="category-list" class="py-[50px] lg:py-[100px]">
+<div block-name="category-list" class="py-5 lg:py-10 2xl:py-20 6xl:py-100">
     <div class="container-base">
         <div class="container-md">
             <div class="flex justify-between items-start gap-[60px]">

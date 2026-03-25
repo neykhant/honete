@@ -39,7 +39,10 @@ document.addEventListener("DOMContentLoaded", function (e) {
 
   if (menuTogglerWrapper) {
     menuTogglerWrapper.addEventListener("click", function () {
+    console.log("sdfsdf")
       headerFixedBar.classList.add("active");
+      menuTogglerWrapper.classList.add("hidden");
+      menuTogglerWrapperClose.classList.remove("hidden")
       document.body.style.overflow = "hidden";
     });
   }
@@ -47,6 +50,8 @@ document.addEventListener("DOMContentLoaded", function (e) {
   if (menuTogglerWrapperClose) {
     menuTogglerWrapperClose.addEventListener("click", function () {
       headerFixedBar.classList.remove("active");
+      menuTogglerWrapper.classList.remove("hidden");
+      menuTogglerWrapperClose.classList.add("hidden")
       document.body.style.overflow = "";
     });
   }
