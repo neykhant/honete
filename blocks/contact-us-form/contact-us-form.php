@@ -15,10 +15,7 @@ $success_description = !empty(get_field('success_description')) ? get_field('suc
 $form_id = !empty(get_field('contact_form_id')) ? get_field('contact_form_id') : '';
 ?>
 
-
-
-
-<div block-name="contact-us-form" class="py-[40px] lg:py-[100px]">
+<div block-name="contact-us-form" class="py-5 lg:py-10 2xl:py-20 6xl:py-100">
     <div class="container-base">
         <div class="container-md">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-[60px]">

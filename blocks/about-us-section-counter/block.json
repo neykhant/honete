@@ -1,0 +1,15 @@
+{
+  "name": "vo-custom-blocks/about-us-section-counter",
+  "title": "about-us-section-counter",
+  "description": "A custom about-us-section-counter block - example",
+  "category": "vo-custom-blocks",
+  "icon": "block-default",
+  "keywords": ["about-us-section-counter"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "about-us-section-counter.php"
+  },
+  "supports": {
+    "anchor": true
+  }
+}

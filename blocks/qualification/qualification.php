@@ -16,7 +16,7 @@ $slice_list = !empty(get_field('image_list')) ? get_field('image_list') : [];
 <!-- !aspect-[300/400]max-h-[400pxs]
 max-h-[400pxs] -->
 
-<div block-name="qualification" class="py-[50px] lg:py-[100px] bg-light-grey">
+<div block-name="qualification" class="py-5 lg:py-10 2xl:py-20 6xl:py-100 bg-light-grey">
     <div class="container-base">
         <div class="container-md">
             <div class="flex flex-col justify-center items-center gap-5 mb-[30px] lg:mb-[60px]">

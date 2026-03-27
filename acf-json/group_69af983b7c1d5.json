@@ -144,7 +144,7 @@
             "label": "bg_color",
             "name": "bg_color",
             "aria-label": "",
-            "type": "text",
+            "type": "select",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -153,19 +153,27 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
-            "maxlength": "",
+            "choices": {
+                "light-orange-green": "light-orange-green",
+                "light-orange-red": "light-orange-red"
+            },
+            "default_value": "#F9FFF4",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
             "allow_in_bindings": 0,
+            "ui": 0,
+            "ajax": 0,
             "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "create_options": 0,
+            "save_options": 0
         },
         {
             "key": "field_69b23487ac82c",
             "label": "border_color",
             "name": "border_color",
             "aria-label": "",
-            "type": "text",
+            "type": "radio",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -174,12 +182,17 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
-            "maxlength": "",
+            "choices": {
+                "grey-green": "grey-green",
+                "grey-red": "grey-red"
+            },
+            "default_value": "KKKK",
+            "return_format": "value",
+            "allow_null": 0,
+            "other_choice": 0,
             "allow_in_bindings": 0,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "layout": "vertical",
+            "save_other_choice": 0
         }
     ],
     "location": [
@@ -201,5 +214,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1773286548
+    "modified": 1774578137
 }

@@ -114,6 +114,24 @@
                     "prepend": "",
                     "append": "",
                     "parent_repeater": "field_69aa5f9a1a778"
+                },
+                {
+                    "key": "field_69c358c2c1429",
+                    "label": "link_tag",
+                    "name": "link_tag",
+                    "aria-label": "",
+                    "type": "link",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "allow_in_bindings": 0,
+                    "parent_repeater": "field_69aa5f9a1a778"
                 }
             ]
         }
@@ -137,5 +155,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1772774811
+    "modified": 1774409949
 }

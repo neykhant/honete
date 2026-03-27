@@ -37,9 +37,9 @@ $description = !empty(get_field('not_found_description', 'options')) ? get_field
 			?>
 
 			<main>
-				<div class="container-base">
+				<div block-name="404-page" class="container-base">
 					<div class="container-xs">
-						<div class="flex py-[100px] max-w-[1173px] w-full flex-col xl:flex-row justify-between items-center gap-[50px] lg:gap-[100px]">
+						<div class="flex py-5 lg:py-10 2xl:py-20 6xl:py-100 max-w-[1173px] w-full flex-col xl:flex-row justify-between items-center gap-[50px] lg:gap-[100px]">
 							<img class=" aspect-[572/466]" src="<?= esc_url($image['url']) ?>"
 								alt="<?= esc_attr($image['alt'] ?? '') ?>">
 							<div class="flex flex-col justify-center items-center gap-5">

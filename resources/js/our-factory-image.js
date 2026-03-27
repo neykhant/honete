@@ -123,7 +123,7 @@ document.addEventListener("DOMContentLoaded", function () {
       delay: 3000, // 3 seconds
       disableOnInteraction: false,
     },
-    loop: true,
+    loop: false,
     pagination: {
       el: ".swiper-pagination",
       clickable: true,
