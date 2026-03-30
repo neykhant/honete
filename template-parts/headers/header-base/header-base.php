@@ -7,7 +7,7 @@
 $header_image = !empty(get_field('header_logo', 'option')) ? get_field('header_logo', 'option') : null;
 $header_mobile_image = !empty(get_field('header_mobile_logo', 'option')) ? get_field('header_mobile_logo', 'option') : null;
 $header_contact_us = !empty(get_field('header_contact_us', 'option')) ? get_field('header_contact_us', 'option') : [];
-
+$chat_bot = !empty(get_field('chat_bot', 'option')) ? get_field('chat_bot', 'option') : [];
 
 ?>
 
@@ -55,8 +55,8 @@ $header_contact_us = !empty(get_field('header_contact_us', 'option')) ? get_fiel
                   <div class="flex xl:hidden justify-center w-4 h-4 lg:w-6 lg:h-6 items-center cursor-pointer ">
                      <img src="<?= get_template_directory_uri() ?>/public/images/icons/humbager.svg"
                         alt="open-header-f" class="humbager-icons-toggele object-contain inline-block w-full aspect-[24/24] ">
-                        <img src="<?= get_template_directory_uri() ?>/public/images/icons/cross.svg"
-                              alt="close-header-f" class="w-full object-contain aspect-[26/26] cursor-pointer header-fixed-close hidden">
+                     <img src="<?= get_template_directory_uri() ?>/public/images/icons/cross.svg"
+                        alt="close-header-f" class="w-full object-contain aspect-[26/26] cursor-pointer header-fixed-close hidden">
                   </div>
 
                   <!-- //for search dropdown -->
@@ -137,12 +137,21 @@ $header_contact_us = !empty(get_field('header_contact_us', 'option')) ? get_fiel
    </div>
 </header>
 
-<div class="fixed border border-white bg-primary-dark-grey cursor-pointer z-[991] hover:scale-110
- hover:bg-logo-orange transition-all 
-duration-300 shadow-[0_0_9.1px_0_rgba(0,0,0,0.15)] w-[55px] md:w-[68px] h-[55px] md:h-[68px] rounded-[100px]
-md:right-[40px] right-5 bottom-5 md:bottom-[40px]">
-   <div class="relative w-full h-full">
-      <img src="<?= get_template_directory_uri() ?>/public/images/icons/msg-img.svg"
-         alt="msg-f" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2  aspect-[27/27] ">
-   </div>
-</div>
+<?php if ($chat_bot):
+   $link_url = $chat_bot['url'];
+   $link_title = $chat_bot['title'];
+   $link_target = $chat_bot['target'] ? $chat_bot['target'] : '_self'; ?>
+
+   <a href="<?= $link_url ?>" target="<?= $link_target ?>">
+      <div block-name="chat-bot" class="fixed border border-white bg-primary-dark-grey
+       cursor-pointer z-[991] hover:scale-110 hover:bg-logo-orange transition-all 
+         duration-300 shadow-[0_0_9.1px_0_rgba(0,0,0,0.15)] w-[55px] md:w-[68px]
+          h-[55px] md:h-[68px] rounded-[100px]
+         md:right-[40px] right-5 bottom-5 md:bottom-[40px]">
+         <div class="relative w-full h-full">
+            <img src="<?= get_template_directory_uri() ?>/public/images/icons/msg-img.svg"
+               alt="msg-f" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2  aspect-[27/27] ">
+         </div>
+      </div>
+   </a>
+<?php endif; ?>

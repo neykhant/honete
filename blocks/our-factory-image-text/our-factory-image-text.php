@@ -12,9 +12,9 @@
 // $numberList = !empty(get_field('accordion_list')) ? get_field('accordion_list') : [];
 // $slice_list = !empty(get_field('image_list')) ? get_field('image_list') : [];
 $image_accordion_list = !empty(get_field('image_accordion_list')) ? get_field('image_accordion_list') : [];
-echo '<script>';
-echo 'console.log("mmm434m66", ' . json_encode($image_accordion_list) . ');';
-echo '</script>';
+// echo '<script>';
+// echo 'console.log("mmm434m66", ' . json_encode($image_accordion_list) . ');';
+// echo '</script>';
 
 ?>
 
@@ -59,8 +59,8 @@ echo '</script>';
 
                                         <div class="accordion-item  flex flex-col items-start justify-center ">
                                             <div class="title-1 transition-all duration-500 flex justify-between
-                                     bg-light-grey items-center  cursor-pointer p-2 lg:p-5 w-full
-                                      text-black heading5 font-secondary font-semibold leading-120">
+                                                bg-light-grey items-center  cursor-pointer p-2 lg:p-5 w-full
+                                                text-black heading5 font-secondary font-semibold leading-120">
                                                 <span><?= $title ?></span>
                                                 <img src="<?= get_template_directory_uri() ?>/public/images/icons/mminus.svg"
                                                     alt="hha-f" class="block  icon-minus aspect-[24/24] ">
@@ -69,7 +69,7 @@ echo '</script>';
                                             </div>
 
                                             <div class="content px-5  overflow-hidden max-h-0 transition-all duration-500 text-black-80
-                                text-body-md font-normal leading-150 font-primary" style="max-height:200px;">
+                                                        text-body-md font-normal leading-150 font-primary" style="max-height:200px;">
                                                 <?= $des ?>
                                             </div>
                                         </div>
@@ -93,11 +93,10 @@ echo '</script>';
                                         $title = $item_list['title'];
                                         $des = $item_list['description'];
                                     ?>
-
-                                        <div class="accordion-item  flex flex-col items-start justify-center ">
-                                            <div class="title-1 transition-all duration-500 flex justify-between
-                                     bg-light-grey items-center  cursor-pointer p-2 lg:p-5 w-full
-                                      text-black heading5 font-secondary font-semibold leading-120">
+                                        <div class="accordion-item-right  flex flex-col items-start justify-center ">
+                                            <div class="title-1-right transition-all duration-500 flex justify-between
+                                                bg-light-grey items-center  cursor-pointer p-2 lg:p-5 w-full
+                                                text-black heading5 font-secondary font-semibold leading-120">
                                                 <span><?= $title ?></span>
                                                 <img src="<?= get_template_directory_uri() ?>/public/images/icons/mminus.svg"
                                                     alt="hha-f" class="block  icon-minus aspect-[24/24] ">
@@ -105,8 +104,8 @@ echo '</script>';
                                                     alt="hha-f" class="hidden icon-plus  aspect-[24/24] ">
                                             </div>
 
-                                            <div class="content px-5  overflow-hidden max-h-0 transition-all duration-500 text-black-80
-                                text-body-md font-normal leading-150 font-primary" style="max-height:200px;">
+                                            <div class="content-right px-5  overflow-hidden max-h-0 transition-all duration-500 text-black-80
+                                                        text-body-md font-normal leading-150 font-primary" style="max-height:200px;">
                                                 <?= $des ?>
                                             </div>
                                         </div>
