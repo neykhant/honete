@@ -26,11 +26,11 @@ $description = !empty(get_field('description')) ? get_field('description') : 'Yo
             </div>
         </div>
     </div>
-    <div class="py-5 w-full bg-light-grey">
+    <!-- <div class="py-5 w-full bg-light-grey">
         <div class="container-base">
             <div class="container-md">
                 <?php my_custom_breadcrumbs(); ?>
             </div>
         </div>
-    </div>
+    </div> -->
 </div>

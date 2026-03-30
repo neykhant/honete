@@ -20,11 +20,14 @@ document.addEventListener("DOMContentLoaded", function () {
       1680: {
         slidesPerView: 5,
       },
-      
     },
     spaceBetween: 20,
-    freeMode: true,
+    freeMode: false,
     loop: true,
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false,
+    },
     pagination: {
       el: ".swiper-pagination",
       clickable: true,

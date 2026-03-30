@@ -1,12 +1,13 @@
-.swiper-pagination-bullet {
-  @apply w-3 h-3 bg-black-20 opacity-50 rounded-full;
-}
+.our-factory-section-page {
+  .swiper-pagination-bullet {
+    @apply w-3 h-3 bg-black-20 opacity-50 rounded-full;
+  }
 
-.swiper-pagination-bullet-active {
-  @apply opacity-100 bg-logo-orange;
-}
+  .swiper-pagination-bullet-active {
+    @apply opacity-100 bg-logo-orange;
+  }
 
-
-.swiper-slide {
-  @apply h-[80%] md:h-[90%] lg:h-[95%];
+  .swiper-slide {
+    @apply h-[90%] xs:h-[94%] md:h-[92%] lg:h-[94%] xl:h-[96%];
+  }
 }

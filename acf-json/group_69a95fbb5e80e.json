@@ -90,6 +90,23 @@
             "preview_size": "medium"
         },
         {
+            "key": "field_69ca3fcba4622",
+            "label": "chat_bot",
+            "name": "chat_bot",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "allow_in_bindings": 0
+        },
+        {
             "key": "field_69aa9da5f3fb2",
             "label": "Footer",
             "name": "",
@@ -461,5 +478,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1774581987
+    "modified": 1774862315
 }

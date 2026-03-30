@@ -39,7 +39,7 @@ $form_id = !empty(get_field('contact_form_id')) ? get_field('contact_form_id') :
                             $des = $item_list['text'];
                         ?>
                             <div class="flex flex-row justify-center items-center gap-5">
-                                <div class="bg-logo-orange flex justify-center items-center min-w-[74px] w-[74px] h-[74px] rounded-[8px]">
+                                <div class="bg-primary-orange flex justify-center items-center min-w-[74px] w-[74px] h-[74px] rounded-[8px]">
                                     <img src="<?= $img ?>"
                                         alt="<?= $alt ?>"
                                         class="inline-block aspect-[32/30] ">

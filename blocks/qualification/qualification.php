@@ -11,10 +11,7 @@ $description = !empty(get_field('description')) ? get_field('description') : 'Yo
 $slice_list = !empty(get_field('image_list')) ? get_field('image_list') : [];
 
 ?>
-<!-- w-full  !aspect-[300/400] xl:!h-full -->
-<!-- aspect-[4/5] md:aspect-[16/10]  xl:h-full xl:aspect-auto -->
-<!-- !aspect-[300/400]max-h-[400pxs]
-max-h-[400pxs] -->
+
 
 <div block-name="qualification" class="py-5 lg:py-10 2xl:py-20 6xl:py-100 bg-light-grey">
     <div class="container-base">
@@ -23,14 +20,14 @@ max-h-[400pxs] -->
                 <div class="text-black heading2 font-secondary leading-120 font-semibold"><?= $title ?></div>
                 <div class="text-black-80 text-body-md font-primary leading-150 font-normal"><?= $description ?></div>
             </div>
-            <div class="qualification relative">
-                <div class="swiper relative mySwipers-qualification w-full ">
-                    <div class="swiper-wrapper ">
+            <div class="qualification relatives">
+                <div class="swiper mySwipers-qualification w-full  ">
+                    <div class="swiper-wrapper h-full">
                         <?php foreach ($slice_list as $index => $item_list):
                             $img = $item_list['image']['url'];
                             $alt = $item_list['image']['alt'];
                         ?>
-                            <div class="swiper-slide">
+                            <div class="swiper-slide ">
                                 <img src="<?= $img ?>"
                                     alt="<?= $alt ?>" class="object-cover aspect-[300/400] w-full " />
                             </div>
