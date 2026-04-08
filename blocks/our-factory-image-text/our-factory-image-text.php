@@ -68,7 +68,7 @@ $image_accordion_list = !empty(get_field('image_accordion_list')) ? get_field('i
                                                     alt="hha-f" class="hidden icon-plus  aspect-[24/24] ">
                                             </div>
 
-                                            <div class="content px-5  overflow-hidden max-h-0 transition-all duration-500 text-black-80
+                                            <div class="content px-5 pb-5 overflow-hidden max-h-0 transition-all duration-500 text-black-80
                                                         text-body-md font-normal leading-150 font-primary" style="max-height:200px;">
                                                 <?= $des ?>
                                             </div>
@@ -79,7 +79,7 @@ $image_accordion_list = !empty(get_field('image_accordion_list')) ? get_field('i
                         </div>
                     <?php else: ?>
                         <div class="grid py-5 lg:py-10 2xl:py-20 6xl:py-100 w-full grid-cols-1 xl:grid-cols-2 gap-4 lg:gap-5 3xl:gap-10 4xl:gap-20">
-                            <div class="w-full ">
+                            <div class="w-full order-2 xl:order-1">
                                 <div class="flex flex-col items-start justify-center gap-5 ">
                                     <div class="text-black heading2 font-secondary leading-120 font-semibold"><?= $item_lists['heading'] ?></div>
                                     <div class="text-black-80 text-body-md font-normal leading-150 font-primary"><?= $item_lists['sub_heading'] ?></div>
@@ -113,7 +113,7 @@ $image_accordion_list = !empty(get_field('image_accordion_list')) ? get_field('i
                                 </div>
                             </div>
 
-                            <div class="mySwipers swiper w-full   aspect-[740/640] ">
+                            <div class="mySwipers order-1 xl:order-2 swiper w-full   aspect-[740/640] ">
                                 <div class="swiper-wrapper">
                                     <?php foreach ($item_lists['image_list'] as $index_im => $item_list):
                                         $img = $item_list['image']['url'];

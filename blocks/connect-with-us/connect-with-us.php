@@ -28,7 +28,7 @@ $mobile_image = !empty(get_field('mobile_image')) ? get_field('mobile_image') : 
                             $link_title = $button['title'];
                             $link_target = $button['target'] ? $button['target'] : '_self'; ?>
                             <a href="<?= $link_url ?>" target="<?= $link_target ?>"
-                                class="text-button inline-block max-w-max w-auto underline underline-offset-4 mt-1 3xl:mt-5 "><?= $link_title ?>
+                                class="text-button inline-block max-w-max w-auto underline underline-offset-4 mt-3 3xl:mt-5 "><?= $link_title ?>
                                 <!-- disabled-nows -->
                             </a>
                         <?php endif; ?>

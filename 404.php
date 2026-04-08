@@ -38,12 +38,13 @@ $description = !empty(get_field('not_found_description', 'options')) ? get_field
 
 			<main>
 				<div block-name="404-page" class="container-base">
-					<div class="container-xs">
-						<div class="flex py-5 lg:py-10 2xl:py-20 6xl:py-100 max-w-[1173px] w-full flex-col xl:flex-row justify-between items-center gap-[50px] lg:gap-[100px]">
-							<img class=" aspect-[572/466]" src="<?= esc_url($image['url']) ?>"
+					<div class="container-xs flex justify-center items-center">
+						<div class="flex py-10 lg:py-16 2xl:py-20 6xl:py-100 max-w-[1173px] w-full flex-col 
+						xl:flex-row justify-between items-center gap-[30px]  xl:gap-[30px] 2xl:gap-[50px] 4xl:gap-[100px]">
+							<img class="object-cover aspect-[572/466]" src="<?= esc_url($image['url']) ?>"
 								alt="<?= esc_attr($image['alt'] ?? '') ?>">
 							<div class="flex flex-col justify-center items-center gap-5">
-								<div class="text-black-80 heading2 font-secondary font-semibold leading-120"><?= $title ?></div>
+								<div class="text-black-80 heading2 font-secondary font-semibold leading-120 whitespace-nowrap"><?= $title ?></div>
 								<div class="text-black-60 font-primary text-body-md font-normal leading-150 text-center"><?= $description ?></div>
 								<a href="<?php echo home_url(); ?>" class="inline-flex group justify-center hover:bg-logo-green mt-5 items-center px-[28px] transition-all duration-300 py-4 w-full bg-logo-orange">
 									<span class="text-black text-button group-hover:text-white  mr-3 leading-100 font-semibold font-secondary">Back to Home</span>

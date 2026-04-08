@@ -11,7 +11,7 @@ $title = !empty(get_field('title')) ? get_field('title') : "";
 
 ?>
 
-<div block-name="sustainable-materials" class="py-5 lg:py-10 2xl:py-20 6xl:py-100">
+<div block-name="sustainable-materials" class=" py-10 2xl:py-20 6xl:py-100">
     <div class="container-base">
         <div class="container-md">
             <div class="flex justify-center items-center mb-[30px] 3xl:mb-[60px]">
