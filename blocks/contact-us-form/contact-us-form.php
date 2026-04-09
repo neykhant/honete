@@ -15,12 +15,12 @@ $success_description = !empty(get_field('success_description')) ? get_field('suc
 $form_id = !empty(get_field('contact_form_id')) ? get_field('contact_form_id') : '';
 ?>
 
-<div block-name="contact-us-form" class="py-5 lg:py-10 2xl:py-20 6xl:py-100">
+<div block-name="contact-us-form" class="py-10 lg:py-16 2xl:py-20 6xl:py-100">
     <div class="container-base">
         <div class="container-md">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-[60px]">
-                <div class="order-2 lg:order-1 flex flex-col gap-10 items-start justify-center lg:pr-[60px] lg:border-r lg:border-r-black-20">
-                    <div class="relative w-full  h-[474px] max-h-[474px] overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 xl:gap-[30px] 4xl:gap-[60px]">
+                <div class="order-2 lg:order-1 flex flex-col gap-6 xl:gap-10 items-start justify-center lg:pr-[60px] lg:border-r lg:border-r-black-20">
+                    <div class="relative rounded-lg w-full min-h-fit h-full max-h-[474px] overflow-hidden">
                         <iframe
                             class="w-full h-full"
                             src='<?= $iframe_src ?>'
@@ -78,8 +78,8 @@ $form_id = !empty(get_field('contact_form_id')) ? get_field('contact_form_id') :
 
                     </div>
                 </div>
-                <div class="order-1 lg:order-2 flex flex-col items-start gap-8 w-full max-w-[720px]">
-                    <div class="flex flex-col items-start gap-4">
+                <div class="order-1 lg:order-2 flex flex-col items-start gap-8 w-full lg:max-w-[720px]">
+                    <div class="flex flex-col items-start gap-4 w-full">
                         <div class="text-black heading1 font-secondary font-semibold leading-120"><?= $title_form ?></div>
                         <div class="text-black-80 text-body-md font-primary font-normal leading-150 mb-[32px]"><?= $description ?></div>
                         <?php

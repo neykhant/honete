@@ -19,7 +19,7 @@ echo '</script>';
 
 ?>
 <!-- bg-light-green -->
-<div block-name="our-commitment" class="py-5 lg:py-10 2xl:py-20 6xl:py-100 <?php echo $bgColor == 'light-orange-green' ? 'bg-light-green' : 'bg-light-orange'; ?> ">
+<div block-name="our-commitment" class="py-10 2xl:py-20 6xl:py-100 <?php echo $bgColor == 'light-orange-green' ? 'bg-light-green' : 'bg-light-orange'; ?> ">
     <div class="container-base">
         <div class="container-md flex flex-col justify-center items-center">
             <div class="flex flex-col justify-center items-center gap-5 mb-[30px] lg:mb-[60px] w-full max-w-[1000px]">
