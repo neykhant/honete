@@ -60,7 +60,7 @@ $chat_bot = !empty(get_field('chat_bot', 'option')) ? get_field('chat_bot', 'opt
                   </div>
 
                   <!-- //for search dropdown -->
-                  <div class="fixed search-dropdown z-[99999] w-full left-0 border-t border-black-20 right-0
+                  <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>" class="fixed search-dropdown z-[99999] w-full left-0 border-t border-black-20 right-0
                           top-[78px] md:top-[92px] flex transition-all duration-300 translate-y-[-300px]
                            search-dropdown bg-white py-5 lg:py-10 px-[5%] lg:px-[8%] xl:px-[10.814%] 3xl:px-[12%]  justify-between items-center">
                      <input type="text" name="s" id="header-search-input" placeholder="Type here to search..."
@@ -71,7 +71,7 @@ $chat_bot = !empty(get_field('chat_bot', 'option')) ? get_field('chat_bot', 'opt
                         <img src="<?= get_template_directory_uri() ?>/public/images/icons/search.svg"
                            alt="Icon-search" class="aspect-[24/24] cursor-pointer mb-[10px]">
                      </button>
-                  </div>
+                  </form>
 
                   <!-- //for mobile -->
                   <div class="fixed mt-[78px] md:mt-[90px]  top-0  h-full opacity-0 right-0 
