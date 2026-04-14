@@ -147,7 +147,7 @@ $chat_bot = !empty(get_field('chat_bot', 'option')) ? get_field('chat_bot', 'opt
        cursor-pointer z-[991] hover:scale-110 hover:bg-logo-orange transition-all 
          duration-300 shadow-[0_0_9.1px_0_rgba(0,0,0,0.15)] w-[55px] md:w-[68px]
           h-[55px] md:h-[68px] rounded-[100px]
-         md:right-[40px] right-5 bottom-5 md:bottom-[40px]">
+         md:right-[40px] right-5 bottom-5 md:bottom-[72px]">
          <div class="relative w-full h-full">
             <img src="<?= get_template_directory_uri() ?>/public/images/icons/msg-img.svg"
                alt="msg-f" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2  aspect-[27/27] ">

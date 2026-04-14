@@ -24,7 +24,7 @@ $button = !empty(get_field('button_text')) ? get_field('button_text') : null;
                 <div class="flex flex-col xl:flex-row gap-5 lg:gap-6 5xl:gap-20 items-stretch">
                     <div class="flex-1">
                         <h2 class="heading2"><?php echo $title; ?></h2>
-                        <div class="text-body-lg text-black-80 font-normal leading-150 lg:my-3  4xl:my-5 4xl:pb-5
+                        <div class="text-body-lg my-4 text-black-80 font-normal leading-150 lg:my-4  4xl:my-5 4xl:pb-5
                         ">
                         <!-- my-10 lg:mt-5 4xl:mt-10 lg:pb-5 3xl:pb-10 4xl:pb-20 -->
                             <?php echo $description; ?>
@@ -38,7 +38,7 @@ $button = !empty(get_field('button_text')) ? get_field('button_text') : null;
                             </a>
                         <?php endif; ?>
                     </div>
-                    <div class="flex-1 relative xl:static">
+                    <div class="flex-1 relative xl:static mt-4 xl:mt-0">
                         <?php if (!empty($image)) : ?>
                             <img class=" aspect-[740/468] relative object-cover w-full h-full z-20"
                                 src="<?= esc_url($image['url']) ?>"
