@@ -18,7 +18,8 @@ $image_list = !empty(get_field('image_list')) ? get_field('image_list') : 'Your 
             
             <h2 class="heading2 text-center"><?= $title ?></h2>
             <div class="text-body-lg text-black-80 text-center lg:w-2/3 mx-auto"><?= $description ?></div>
-            <div class="flex flex-col md:flex-row gap-5 lg:gap-10 xl:gap-60 mt-8 lg:mt-60">
+            <div class="flex flex-col md:flex-row mt-8 lg:mt-60">
+                <!-- gap-5 lg:gap-10 xl:gap-60  -->
                 <?php foreach ($image_list as $index => $item_list):
                     $img = $item_list['image']['url'];
                     $alt = $item_list['image']['alt'];
@@ -26,7 +27,8 @@ $image_list = !empty(get_field('image_list')) ? get_field('image_list') : 'Your 
                     $link_tag_url = $item_list['link_tag']? $item_list['link_tag']['url']:'';
                     $link_tag_target = $item_list['link_tag'] ? $item_list['link_tag']['target'] : '_self' ;
                 ?>
-                <a href="<?= $link_tag_url ?>" target="<?= $link_tag_target ?>" class="inline-block group">
+                <a href="<?= $link_tag_url ?>" target="<?= $link_tag_target ?>"
+                 class="inline-block group <?= $index === 0 ? 'mb-5 lg:mb-0 md:mr-5 lg:mr-10 xl:mr-60 ' : '' ?> ">
                     <div class="relative overflow-hidden">
                         <img src="<?= $img ?>"
                             alt="<?= $alt ?>" class=" object-cover w-full h-full aspect-[4/5] md:aspect-[750/500] transition-transform duration-700 ease-out hover:scale-110" />
