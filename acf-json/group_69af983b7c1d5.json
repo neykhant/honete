@@ -46,7 +46,7 @@
         },
         {
             "key": "field_69af98b883d64",
-            "label": "cart_commit_list",
+            "label": "Cart List",
             "name": "cart_commit_list",
             "aria-label": "",
             "type": "repeater",
@@ -141,7 +141,7 @@
         },
         {
             "key": "field_69b2316f11639",
-            "label": "bg_color",
+            "label": "Background Color",
             "name": "bg_color",
             "aria-label": "",
             "type": "select",
@@ -170,7 +170,7 @@
         },
         {
             "key": "field_69b23487ac82c",
-            "label": "border_color",
+            "label": "Card Border Color",
             "name": "border_color",
             "aria-label": "",
             "type": "radio",
@@ -214,5 +214,7 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1774578137
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1776392220
 }

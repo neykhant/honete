@@ -63,7 +63,7 @@
         },
         {
             "key": "field_69aa67f4212a3",
-            "label": "slice_list",
+            "label": "Image Slider",
             "name": "slice_list",
             "aria-label": "",
             "type": "repeater",
@@ -227,5 +227,7 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1772775801
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1776390577
 }
