@@ -46,7 +46,7 @@
         },
         {
             "key": "field_69aa5f9a1a778",
-            "label": "image_list",
+            "label": "Products",
             "name": "image_list",
             "aria-label": "",
             "type": "repeater",
@@ -95,7 +95,7 @@
                 },
                 {
                     "key": "field_69aa6593b29ad",
-                    "label": "label",
+                    "label": "Title",
                     "name": "label",
                     "aria-label": "",
                     "type": "text",
@@ -117,7 +117,7 @@
                 },
                 {
                     "key": "field_69c358c2c1429",
-                    "label": "link_tag",
+                    "label": "Link",
                     "name": "link_tag",
                     "aria-label": "",
                     "type": "link",
@@ -155,5 +155,7 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1774409949
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1776390709
 }
