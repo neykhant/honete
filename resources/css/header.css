@@ -1,5 +1,5 @@
 .primary-menu > ul.menu {
-  @apply flex justify-between gap-[20px] 4xl:gap-[60px] items-center;
+  @apply flex justify-between gap-[40px] 4xl:gap-[60px] items-center;
 }
 
 .primary-menu > ul.menu > li {
