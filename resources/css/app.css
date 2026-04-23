@@ -21,9 +21,9 @@
 
 
 
-html{
+/* html{
     @apply scroll-smooth;
-}
+} */
 
 .btn-primary {
     @apply py-3 3xl:py-4 px-6 inline-block 4xl:px-7 bg-primary-dark-grey hover:bg-logo-orange text-button text-white hover:text-black cursor-pointer;

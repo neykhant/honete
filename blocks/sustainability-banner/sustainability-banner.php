@@ -21,7 +21,7 @@ $description = !empty(get_field('description')) ? get_field('description') : 'Yo
                     alt="<?= esc_attr($image['alt'] ?? '') ?>">
                 <div class="flex flex-col pb-[30px] xl:py-0  justify-center items-start gap-[10px]">
                     <div class="heading1 text-black font-semibold leading-120 font-secondary"><?= $title ?></div>
-                    <div class="text-body-md text-black-80 font-primary leading-150 font-normal"><?= $description ?></div>
+                    <div class="text-body-md text-black-80 font-primary leading-150 font-normal line-clamp-[8] xl:line-clamp-none"><?= $description ?></div>
                 </div>
             </div>
         </div>

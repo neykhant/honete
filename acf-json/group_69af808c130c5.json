@@ -4,8 +4,50 @@
     "fields": [
         {
             "key": "field_69af808cb4066",
-            "label": "",
-            "name": "",
+            "label": "title",
+            "name": "title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_69e9a5ddbddb2",
+            "label": "description",
+            "name": "description",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 0
+        },
+        {
+            "key": "field_69e9a5ffbddb3",
+            "label": "button_text",
+            "name": "button_text",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -43,5 +85,7 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1773109402
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1776920073
 }
