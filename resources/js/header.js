@@ -35,14 +35,13 @@ document.addEventListener("DOMContentLoaded", function (e) {
   const headerFixedBar = document.querySelector(".header-fixed-bar");
   const menuTogglerWrapper = document.querySelector(".humbager-icons-toggele");
   const menuTogglerWrapperClose = document.querySelector(".header-fixed-close");
- 
 
   if (menuTogglerWrapper) {
     menuTogglerWrapper.addEventListener("click", function () {
-    console.log("sdfsdf")
+      console.log("sdfsdf");
       headerFixedBar.classList.add("active");
       menuTogglerWrapper.classList.add("hidden");
-      menuTogglerWrapperClose.classList.remove("hidden")
+      menuTogglerWrapperClose.classList.remove("hidden");
       document.body.style.overflow = "hidden";
     });
   }
@@ -51,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function (e) {
     menuTogglerWrapperClose.addEventListener("click", function () {
       headerFixedBar.classList.remove("active");
       menuTogglerWrapper.classList.remove("hidden");
-      menuTogglerWrapperClose.classList.add("hidden")
+      menuTogglerWrapperClose.classList.add("hidden");
       document.body.style.overflow = "";
     });
   }
@@ -74,21 +73,20 @@ document.addEventListener("DOMContentLoaded", function (e) {
   const searchIcons = document.querySelector(".search-icons-header");
   const crossBtn = document.querySelector(".cross-btn-header");
   const searchDropdown = document.querySelector(".search-dropdown");
- const searchMobile = document.querySelector(".search-icons-header-mobile");
- if(searchMobile){
-   searchMobile.addEventListener("click", function () {
-     console.log("asdf34534345345", searchMobile);
-     if (crossBtn.classList.contains("hidden")) {
-         searchIcons.classList.toggle("hidden");
-         crossBtn.classList.toggle("hidden");
- 
-         searchDropdown.classList.remove("translate-y-[-300px]");
-         searchDropdown.classList.add("translate-y-0");
-       }
-   });
- }
+  const searchMobile = document.querySelector(".search-icons-header-mobile");
+  if (searchMobile) {
+    searchMobile.addEventListener("click", function () {
+      console.log("asdf34534345345", searchMobile);
+      if (crossBtn.classList.contains("hidden")) {
+        searchIcons.classList.toggle("hidden");
+        crossBtn.classList.toggle("hidden");
 
-  
+        searchDropdown.classList.remove("translate-y-[-300px]");
+        searchDropdown.classList.add("translate-y-0");
+      }
+    });
+  }
+
   if (searchIcons || crossBtn) {
     searchIcons.addEventListener("click", function () {
       if (crossBtn.classList.contains("hidden")) {
@@ -112,4 +110,80 @@ document.addEventListener("DOMContentLoaded", function (e) {
       }
     });
   }
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  const isHome =
+    window.location.pathname === "/" ||
+    document.body.classList.contains("home") ||
+    document.body.classList.contains("front-page");
+
+  if (!isHome) return; // only run on homepage
+
+  const links = document.querySelectorAll("#menu-primary-menu a");
+
+  links.forEach((link) => {
+    const url = new URL(link.href);
+    const slug = url.pathname.replace(/^\/|\/$/g, ""); // remove /
+    console.log("slug", slug);
+    if (slug) {
+      link.setAttribute("href", "#" + slug);
+    }
+  });
+});
+
+function smoothScrollTo(targetY, duration = 600) {
+  const startY = window.pageYOffset;
+  const distance = targetY - startY;
+  let startTime = null;
+
+  function easeInOutQuad(t) {
+    return t < 0.5
+      ? 2 * t * t
+      : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  }
+
+  function animation(currentTime) {
+    if (!startTime) startTime = currentTime;
+
+    const time = currentTime - startTime;
+    const progress = Math.min(time / duration, 1);
+    const eased = easeInOutQuad(progress);
+
+    window.scrollTo(0, startY + distance * eased);
+
+    if (time < duration) {
+      requestAnimationFrame(animation);
+    }
+  }
+
+  requestAnimationFrame(animation);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const links = document.querySelectorAll('a[href^="#"]');
+
+  links.forEach((link) => {
+    link.addEventListener("click", function (e) {
+      const targetId = this.getAttribute("href");
+      const target = document.querySelector(targetId);
+
+      if (!target) return;
+
+      e.preventDefault();
+
+      const headerOffset =
+        parseInt(
+          getComputedStyle(document.documentElement)
+            .getPropertyValue("--header-height")
+        ) || 0;
+
+      const y =
+        target.getBoundingClientRect().top +
+        window.pageYOffset -
+        headerOffset;
+
+      smoothScrollTo(y, 700);
+    });
+  });
 });

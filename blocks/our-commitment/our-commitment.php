@@ -12,10 +12,7 @@ $numberList = !empty(get_field('cart_commit_list')) ? get_field('cart_commit_lis
 $bgColor = !empty(get_field('bg_color')) ? get_field('bg_color') : 'bg-light-green';
 $borderColor = !empty(get_field('border_color')) ? get_field('border_color') : 'bg-light-orange';
 
-echo '<script>';
-echo 'console.log("mmm434m66", ' . json_encode($bgColor) . ');';
-echo 'console.log("werrerer", ' . json_encode($borderColor) . ');';
-echo '</script>';
+
 
 ?>
 <!-- bg-light-green -->

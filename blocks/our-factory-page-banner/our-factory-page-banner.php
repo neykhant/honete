@@ -11,7 +11,6 @@ $title = !empty(get_field('title')) ? get_field('title') : 'Your text here...';
 $description = !empty(get_field('description')) ? get_field('description') : 'Your text here...';
 
 ?>
-
 <div block-name="our-factory-page-banner" class="">
     <div class="container-base lg:!pl-0">
         <div class="container-md lg:!pl-0">
