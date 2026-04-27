@@ -13,7 +13,7 @@ $highlight_search_term = static function ($text, $term) {
 
     return preg_replace(
         '/(' . $safe_term . ')/i',
-        '<span class="bg-logo-orange opacity-100">$1</span>',
+        '<span class="bg-logo-orange/30">$1</span>',
         $safe_text
     );
 };
@@ -82,7 +82,7 @@ $highlight_search_term = static function ($text, $term) {
             <?php else: ?>
                 <div class="grid grid-cols-1 place-items-center">
                     <div class="flex justify-start flex-col">
-                        <div class="text-black-80 text-start mb-5 heading4 font-secondary font-semibold leading-120">No Search Result</div>
+                        <div class="text-black-80 text-center mb-5 heading1 font-secondary font-semibold leading-120">No Search Result</div>
                         <div class="text-black-60 mb-10 text-body-md font-primary font-normal leading-150">
                             Try adjusting your search or filter to find what you're looking for.
                         </div>
