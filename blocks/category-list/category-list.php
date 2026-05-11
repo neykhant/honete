@@ -10,11 +10,12 @@ $text = !empty(get_field('text')) ? get_field('text') : 'Your text here...';
 
 ?>
 
+
 <div block-name="category-list" class="py-5 lg:py-10 2xl:py-20 6xl:py-100">
     <div class="container-base">
         <div class="container-md">
             <div class="flex justify-between items-start gap-[60px]">
-                <div class="w-[30%] grid grid-cols-1 gap-10">
+                <div class="w-[25%] grid grid-cols-1 gap-10">
                     <input type="text" class="w-full focus:outline-none border border-black-20 p-6 text-black-80 font-primary text-body-md font-normal leading-150"
                         placeholder="Search by keyword...">
                     <div class="grid grid-cols-1 gap-3">
