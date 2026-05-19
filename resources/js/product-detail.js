@@ -1,6 +1,7 @@
-
 document.addEventListener("DOMContentLoaded", function () {
-  const accordions = document.querySelectorAll(".accordion-item-product-detail");
+  const accordions = document.querySelectorAll(
+    ".accordion-item-product-detail",
+  );
 
   function resetAll() {
     accordions.forEach((otherItem) => {
@@ -41,8 +42,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // ✅ first open by default
     if (index === 0) {
-    //   openAccordion(item);
-    content.style.maxHeight = null;
+      //   openAccordion(item);
+      content.style.maxHeight = null;
       // icon state
       plus.classList.remove("hidden");
       minus.classList.add("hidden");
@@ -80,3 +81,22 @@ document.addEventListener("DOMContentLoaded", function () {
 //     },
 //   });
 // });
+
+document.addEventListener("DOMContentLoaded", function () {
+  var swiper = new Swiper(".mySwiper-detail", {
+    spaceBetween: 10,
+    slidesPerView: 4,
+    freeMode: true,
+    watchSlidesProgress: true,
+  });
+  var swiper2 = new Swiper(".mySwiper2", {
+    spaceBetween: 10,
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    thumbs: {
+      swiper: swiper,
+    },
+  });
+});

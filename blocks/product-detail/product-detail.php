@@ -16,6 +16,7 @@ $text = !empty(get_field('text')) ? get_field('text') : 'Your text here...';
         </div>
     </div>
 </div>
+
 <div block-name="product-detail" class="py-5 lg:py-10 2xl:py-20 6xl:py-100">
     <div class="container-base">
         <div class="container-md">
@@ -150,7 +151,7 @@ $text = !empty(get_field('text')) ? get_field('text') : 'Your text here...';
             </div>
             <div class="pt-5 lg:pt-10 2xl:pt-20 6xl:pt-100">
                 <div class="text-black heading3 font-secondary font-semibold mb-10 text-center leading-120">You Might Also Like</div>
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-[60px]">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-[60px]">
                     <div class="flex overflow-hidden group flex-col items-center gap-5 cursor-pointer">
                         <img src="<?= get_template_directory_uri() ?>/public/images/product-details.png"
                             alt="header-f" class="object-cover group-hover:scale-105 transition-all duration-300  aspect-[480/372] ">
@@ -172,22 +173,3 @@ $text = !empty(get_field('text')) ? get_field('text') : 'Your text here...';
     </div>
 </div>
 
-<!-- Initialize Swiper -->
-<script>
-    var swiper = new Swiper(".mySwiper-detail", {
-        spaceBetween: 10,
-        slidesPerView: 4,
-        freeMode: true,
-        watchSlidesProgress: true,
-    });
-    var swiper2 = new Swiper(".mySwiper2", {
-        spaceBetween: 10,
-        navigation: {
-            nextEl: ".swiper-button-next",
-            prevEl: ".swiper-button-prev",
-        },
-        thumbs: {
-            swiper: swiper,
-        },
-    });
-</script>
