@@ -35,7 +35,7 @@ function register_acf_blocks() {
     register_block_type( dirname(__FILE__) . '/our-factory-image-text' );
     register_block_type( dirname(__FILE__) . '/our-factory-image-right' );
     register_block_type( dirname(__FILE__) . '/qualification' );
-    register_block_type( dirname(__FILE__) . '/category-list' );
+    register_block_type( dirname(__FILE__) . '/watch-list' );
     register_block_type( dirname(__FILE__) . '/product-detail' );
     register_block_type( dirname(__FILE__) . '/product-list-banner' );
     register_block_type( dirname(__FILE__) . '/about-us-section-counter' );
@@ -72,7 +72,7 @@ function allowed_blocks_type($allowed_block_types, $editor_context ) {
         'vo-custom-blocks/our-factory-image-text',
         'vo-custom-blocks/our-factory-image-right',
         'vo-custom-blocks/qualification',
-        'vo-custom-blocks/category-list',
+        'vo-custom-blocks/watch-list',
         'vo-custom-blocks/product-detail',
         'vo-custom-blocks/product-list-banner',
         'vo-custom-blocks/about-us-section-counter',

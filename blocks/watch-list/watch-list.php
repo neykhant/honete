@@ -1,0 +1,283 @@
+<?php
+
+/**
+ * Base Block template.
+ *
+ * @param array $block The block settings and attributes.
+ */
+
+$selected_materials = isset($_GET['materials'])
+    ? (array) $_GET['materials']
+    : [];
+
+$selected_types = isset($_GET['types'])
+    ? (array) $_GET['types']
+    : [];
+
+$selected_genders = isset($_GET['genders'])
+    ? (array) $_GET['genders']
+    : [];
+
+$search_keyword = isset($_GET['search'])
+    ? sanitize_text_field($_GET['search'])
+    : '';
+
+$args = [
+    'post_type' => 'watch',
+    'posts_per_page' => -1,
+    's' => $search_keyword,
+    'tax_query' => [
+        'relation' => 'AND',
+    ]
+];
+
+if (!empty($selected_materials)) {
+
+    $args['tax_query'][] = [
+        'taxonomy' => 'watch-material',
+        'field'    => 'slug',
+        'terms'    => $selected_materials,
+        'operator' => 'IN',
+    ];
+}
+
+if (!empty($selected_types)) {
+
+    $args['tax_query'][] = [
+        'taxonomy' => 'watch-type',
+        'field'    => 'slug',
+        'terms'    => $selected_types,
+        'operator' => 'IN',
+    ];
+}
+
+if (!empty($selected_genders)) {
+
+    $args['tax_query'][] = [
+        'taxonomy' => 'watch-gender',
+        'field'    => 'slug',
+        'terms'    => $selected_genders,
+        'operator' => 'IN',
+    ];
+}
+
+$watch_query = new WP_Query($args);
+
+$materials = get_terms([
+    'taxonomy' => 'watch-material',
+    'hide_empty' => false,
+]);
+
+$types = get_terms([
+    'taxonomy' => 'watch-type',
+    'hide_empty' => false,
+]);
+
+$genders = get_terms([
+    'taxonomy' => 'watch-gender',
+    'hide_empty' => false,
+]);
+
+
+?>
+
+
+<div block-name="watch-list" class="py-5 lg:py-10 2xl:py-20 6xl:py-100">
+    <div class="container-base">
+        <div class="container-md">
+            <div class="flex justify-between items-start gap-[60px]">
+                <div class="w-[25%] grid grid-cols-1 gap-10">
+                    <input
+                        type="text"
+                        id="watch-search"
+                        value="<?= esc_attr($search_keyword); ?>"
+                        class="w-full focus:outline-none border border-black-20 p-6 text-black-80 font-primary text-body-md font-normal leading-150"
+                        placeholder="Search by keyword...">
+                    <div class="grid grid-cols-1 gap-3">
+                        <div class="text-primary-dark-grey text-eyebrow flex justify-between  items-center font-secondary uppercase font-semibold leading-100">Watch Materials
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                                <path d="M6 7.4L0 1.4L1.4 0L6 4.6L10.6 0L12 1.4L6 7.4Z" fill="#3E3C3C" />
+                            </svg>
+                        </div>
+                        <div class=" justify-self-start inline-block text-body-md font-primary 
+                         underline hover:underline-offset-2 text-logo-orange  transition-all duration-300 cursor-pointer font-normal leading-150">View All </div>
+                        <?php foreach ($materials as $material): ?>
+                            <label class="text-black cursor-pointer block">
+                                <input
+                                    type="checkbox"
+                                    class="watch-material-filter"
+                                    value="<?= esc_attr($material->slug); ?>"
+
+                                    <?= (
+                                        isset($_GET['materials']) &&
+                                        in_array($material->slug, (array) $_GET['materials'])
+                                    ) ? 'checked' : ''; ?>>
+
+                                <?= esc_html($material->name); ?>
+                            </label>
+
+                        <?php endforeach; ?>
+                    </div>
+                    <div class="grid grid-cols-1 gap-3">
+                        <div class="text-primary-dark-grey flex justify-between items-center text-eyebrow font-secondary uppercase font-semibold leading-100">Types
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                                <path d="M6 7.4L0 1.4L1.4 0L6 4.6L10.6 0L12 1.4L6 7.4Z" fill="#3E3C3C" />
+                            </svg>
+                        </div>
+                        <?php foreach ($types as $type): ?>
+
+                            <label class="text-black cursor-pointer block">
+
+                                <input
+                                    type="checkbox"
+                                    class="watch-type-filter"
+                                    value="<?= esc_attr($type->slug); ?>"
+
+                                    <?= (
+                                        isset($_GET['types']) &&
+                                        in_array($type->slug, (array) $_GET['types'])
+                                    ) ? 'checked' : ''; ?>>
+
+                                <?= esc_html($type->name); ?>
+
+                            </label>
+
+                        <?php endforeach; ?>
+                    </div>
+                    <div class="grid grid-cols-1 gap-3">
+                        <div class="text-primary-dark-grey flex justify-between items-center text-eyebrow font-secondary uppercase font-semibold leading-100">Genders
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                                <path d="M6 7.4L0 1.4L1.4 0L6 4.6L10.6 0L12 1.4L6 7.4Z" fill="#3E3C3C" />
+                            </svg>
+                        </div>
+                        <?php foreach ($genders as $gender): ?>
+
+                            <label class="text-black cursor-pointer block">
+
+                                <input
+                                    type="checkbox"
+                                    class="watch-gender-filter"
+                                    value="<?= esc_attr($gender->slug); ?>"
+
+                                    <?= (
+                                        isset($_GET['genders']) &&
+                                        in_array($gender->slug, (array) $_GET['genders'])
+                                    ) ? 'checked' : ''; ?>>
+
+                                <?= esc_html($gender->name); ?>
+
+                            </label>
+
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+                <div class="w-[70%]">
+                    <div class="grid grid-cols-3 justify-between gap-y-10 gap-x-5">
+                        <?php if ($watch_query->have_posts()) : ?>
+                            <?php while ($watch_query->have_posts()) : $watch_query->the_post(); ?>
+                                <div class="flex overflow-hidden group flex-col items-center gap-5 cursor-pointer" onClick="location.href='<?= get_permalink(); ?>'">
+                                    <?php if (has_post_thumbnail()) : ?>
+                                        <img src="<?php the_post_thumbnail_url('medium'); ?>"
+                                            alt="header-f" class="object-cover group-hover:scale-105 transition-all duration-300  aspect-[373/372] ">
+                                    <?php else : ?>
+                                        <img src="<?= get_template_directory_uri() ?>/public/images/clocks.png"
+                                            alt="header-f" class="object-cover group-hover:scale-105 transition-all duration-300  aspect-[373/372] ">
+                                    <?php endif; ?>
+                                    <div class="line-clamp-2 text-black font-secondary heading5 font-semibold leading-120"><?= the_title() ?></div>
+                                </div>
+                            <?php endwhile; ?>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        const allCheckboxes = document.querySelectorAll(
+            '.watch-material-filter, .watch-type-filter, .watch-gender-filter'
+        );
+
+        const searchInput = document.getElementById('watch-search');
+
+        function applyFilters() {
+
+            let materials = [];
+            let types = [];
+            let genders = [];
+
+            // materials
+            document.querySelectorAll('.watch-material-filter:checked')
+                .forEach((item) => {
+                    materials.push(item.value);
+                });
+
+            // types
+            document.querySelectorAll('.watch-type-filter:checked')
+                .forEach((item) => {
+                    types.push(item.value);
+                });
+
+            // genders
+            document.querySelectorAll('.watch-gender-filter:checked')
+                .forEach((item) => {
+                    genders.push(item.value);
+                });
+
+            let url = new URL(window.location.href);
+
+            // clear old params
+            url.searchParams.delete('materials[]');
+            url.searchParams.delete('types[]');
+            url.searchParams.delete('genders[]');
+            url.searchParams.delete('search');
+
+            // search keyword
+            if (searchInput.value.trim() !== '') {
+                url.searchParams.set('search', searchInput.value.trim());
+            }
+
+            // append materials
+            materials.forEach((value) => {
+                url.searchParams.append('materials[]', value);
+            });
+
+            // append types
+            types.forEach((value) => {
+                url.searchParams.append('types[]', value);
+            });
+
+            // append genders
+            genders.forEach((value) => {
+                url.searchParams.append('genders[]', value);
+            });
+
+            window.location.href = url.toString();
+        }
+
+        // checkbox change
+        allCheckboxes.forEach((checkbox) => {
+
+            checkbox.addEventListener('change', function() {
+                applyFilters();
+            });
+
+        });
+
+        // enter key search
+        searchInput.addEventListener('keydown', function(e) {
+
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                applyFilters();
+            }
+
+        });
+
+    });
+</script>
