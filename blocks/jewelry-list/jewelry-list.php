@@ -27,7 +27,7 @@ $paged = honnete_get_product_list_paged();
 $args = [
     'post_type' => 'jewelry',
     'post_status'    => 'publish',
-    'posts_per_page' => 1,
+    'posts_per_page' => 10,
     'paged' => $paged,
     's' => $search_keyword,
     'tax_query' => [
@@ -268,31 +268,28 @@ $pagination_links = honnete_get_product_list_paginate_links(
                     genders.push(item.value);
                 });
 
-            let url = new URL(window.location.href);
+            // ALWAYS go back to first page
+            let baseUrl = window.location.origin + window.location.pathname
+                .replace(/\/page\/\d+\//, '/');
 
-            // clear old params
-            url.searchParams.delete('materials[]');
-            url.searchParams.delete('types[]');
-            url.searchParams.delete('genders[]');
-            url.searchParams.delete('search');
-            url.searchParams.delete('paged');
+            let url = new URL(baseUrl);
 
-            // search keyword
+            // search
             if (searchInput.value.trim() !== '') {
                 url.searchParams.set('search', searchInput.value.trim());
             }
 
-            // append materials
+            // materials
             materials.forEach((value) => {
                 url.searchParams.append('materials[]', value);
             });
 
-            // append types
+            // types
             types.forEach((value) => {
                 url.searchParams.append('types[]', value);
             });
 
-            // append genders
+            // genders
             genders.forEach((value) => {
                 url.searchParams.append('genders[]', value);
             });
