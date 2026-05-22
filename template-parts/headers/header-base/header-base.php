@@ -4,8 +4,8 @@
  * Header Template
  */
 
-$header_image = !empty(get_field('header_logo', 'option')) ? get_field('header_logo', 'option') : null;
-$header_mobile_image = !empty(get_field('header_mobile_logo', 'option')) ? get_field('header_mobile_logo', 'option') : null;
+$header_image = !empty(get_field('header_logo', 'option')) ? get_field('header_logo', 'option') : '';
+$header_mobile_image = !empty(get_field('header_mobile_logo', 'option')) ? get_field('header_mobile_logo', 'option') : '';
 $header_contact_us = !empty(get_field('header_contact_us', 'option')) ? get_field('header_contact_us', 'option') : [];
 $chat_bot = !empty(get_field('chat_bot', 'option')) ? get_field('chat_bot', 'option') : [];
 
