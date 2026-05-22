@@ -45,6 +45,7 @@
                     "collapsed": "",
                     "button_label": "Add Row",
                     "rows_per_page": 20,
+                    "parent_repeater": "field_69c3a202a5986",
                     "sub_fields": [
                         {
                             "key": "field_69c3a36fd69ba",
@@ -73,8 +74,7 @@
                             "preview_size": "medium",
                             "parent_repeater": "field_69c3a216a5987"
                         }
-                    ],
-                    "parent_repeater": "field_69c3a202a5986"
+                    ]
                 },
                 {
                     "key": "field_69c3a259a598a",
@@ -119,6 +119,7 @@
                     "collapsed": "",
                     "button_label": "Add Row",
                     "rows_per_page": 20,
+                    "parent_repeater": "field_69c3a202a5986",
                     "sub_fields": [
                         {
                             "key": "field_69c3a8f11e641",
@@ -164,8 +165,7 @@
                             "delay": 0,
                             "parent_repeater": "field_69c3a8e31e640"
                         }
-                    ],
-                    "parent_repeater": "field_69c3a202a5986"
+                    ]
                 },
                 {
                     "key": "field_69c3aebf9a9c3",
@@ -233,5 +233,7 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1774432007
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1779418803
 }
