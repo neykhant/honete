@@ -202,7 +202,7 @@ $pagination_links = honnete_get_product_list_paginate_links(
                     <div class="grid grid-cols-3 justify-between gap-y-10 gap-x-5">
                         <?php if ($watch_query->have_posts()) : ?>
                             <?php while ($watch_query->have_posts()) : $watch_query->the_post(); ?>
-                                <div class="flex overflow-hidden group flex-col items-center gap-5 cursor-pointer" onClick="location.href='<?= get_permalink(); ?>'">
+                                <a href="<?= get_permalink() ?>"class="flex overflow-hidden group flex-col items-center gap-5 cursor-pointer">
                                     <?php if (has_post_thumbnail()) : ?>
                                         <img src="<?php the_post_thumbnail_url('medium'); ?>"
                                             alt="header-f" class="object-cover group-hover:scale-105 transition-all duration-300  aspect-[373/372] ">
@@ -211,7 +211,7 @@ $pagination_links = honnete_get_product_list_paginate_links(
                                             alt="header-f" class="object-cover group-hover:scale-105 transition-all duration-300  aspect-[373/372] ">
                                     <?php endif; ?>
                                     <div class="line-clamp-2 text-black font-secondary heading5 font-semibold leading-120"><?= the_title() ?></div>
-                                </div>
+                                </a>
                             <?php endwhile; ?>
                             <?php wp_reset_postdata(); ?>
                         <?php endif; ?>
