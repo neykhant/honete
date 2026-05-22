@@ -22,9 +22,13 @@ $search_keyword = isset($_GET['search'])
     ? sanitize_text_field($_GET['search'])
     : '';
 
+$paged = honnete_get_product_list_paged();
+
 $args = [
     'post_type' => 'jewelry',
     'post_status'    => 'publish',
+    'posts_per_page' => 1,
+    'paged' => $paged,
     's' => $search_keyword,
     'tax_query' => [
         'relation' => 'AND',
@@ -78,6 +82,29 @@ $genders = get_terms([
     'hide_empty' => false,
 ]);
 
+$pagination_add_args = [];
+
+if ($search_keyword !== '') {
+    $pagination_add_args['search'] = $search_keyword;
+}
+
+if (!empty($selected_materials)) {
+    $pagination_add_args['materials'] = $selected_materials;
+}
+
+if (!empty($selected_types)) {
+    $pagination_add_args['types'] = $selected_types;
+}
+
+if (!empty($selected_genders)) {
+    $pagination_add_args['genders'] = $selected_genders;
+}
+
+$pagination_links = honnete_get_product_list_paginate_links(
+    $watch_query,
+    $pagination_add_args,
+    $paged
+);
 
 ?>
 
@@ -186,9 +213,20 @@ $genders = get_terms([
                                     <div class="line-clamp-2 text-black font-secondary heading5 font-semibold leading-120"><?= the_title() ?></div>
                                 </div>
                             <?php endwhile; ?>
-                            
+                            <?php wp_reset_postdata(); ?>
                         <?php endif; ?>
                     </div>
+                    <?php if (!empty($pagination_links)) : ?>
+                        <nav class="mt-10" aria-label="<?php esc_attr_e('Jewelry list pagination', 'honnete-wp'); ?>">
+                            <ul class="flex flex-wrap items-center gap-2">
+                                <?php foreach ($pagination_links as $link) : ?>
+                                    <li class="text-body-md font-primary leading-150 text-black-80">
+                                        <?php echo wp_kses_post($link); ?>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </nav>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -237,6 +275,7 @@ $genders = get_terms([
             url.searchParams.delete('types[]');
             url.searchParams.delete('genders[]');
             url.searchParams.delete('search');
+            url.searchParams.delete('paged');
 
             // search keyword
             if (searchInput.value.trim() !== '') {
