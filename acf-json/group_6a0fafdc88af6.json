@@ -3,27 +3,6 @@
     "title": "jewelries",
     "fields": [
         {
-            "key": "field_6a0fafdddeddc",
-            "label": "Jewelry Name",
-            "name": "jewelry_name",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "allow_in_bindings": 0,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
-        },
-        {
             "key": "field_6a0fb01bdeddd",
             "label": "Jewelry Gallery",
             "name": "jewelry_gallery",
@@ -77,6 +56,27 @@
             "label": "Jewelry Attributes",
             "name": "jewelry_attributes",
             "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 0
+        },
+        {
+            "key": "field_6a100d3b965e5",
+            "label": "Product Details",
+            "name": "product_details",
+            "aria-label": "",
             "type": "repeater",
             "instructions": "",
             "required": 0,
@@ -95,9 +95,9 @@
             "rows_per_page": 20,
             "sub_fields": [
                 {
-                    "key": "field_6a0fb072dede0",
-                    "label": "Label",
-                    "name": "label",
+                    "key": "field_6a100d4c965e6",
+                    "label": "Title",
+                    "name": "title",
                     "aria-label": "",
                     "type": "text",
                     "instructions": "",
@@ -114,14 +114,14 @@
                     "placeholder": "",
                     "prepend": "",
                     "append": "",
-                    "parent_repeater": "field_6a0fb05ddeddf"
+                    "parent_repeater": "field_6a100d3b965e5"
                 },
                 {
-                    "key": "field_6a0fb07adede1",
-                    "label": "Value",
-                    "name": "value",
+                    "key": "field_6a100d53965e7",
+                    "label": "Description",
+                    "name": "description",
                     "aria-label": "",
-                    "type": "text",
+                    "type": "wysiwyg",
                     "instructions": "",
                     "required": 0,
                     "conditional_logic": 0,
@@ -131,56 +131,14 @@
                         "id": ""
                     },
                     "default_value": "",
-                    "maxlength": "",
                     "allow_in_bindings": 0,
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": "",
-                    "parent_repeater": "field_6a0fb05ddeddf"
+                    "tabs": "all",
+                    "toolbar": "full",
+                    "media_upload": 1,
+                    "delay": 0,
+                    "parent_repeater": "field_6a100d3b965e5"
                 }
             ]
-        },
-        {
-            "key": "field_6a0fb084dede2",
-            "label": "Specifications",
-            "name": "specifications",
-            "aria-label": "",
-            "type": "textarea",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "allow_in_bindings": 0,
-            "rows": "",
-            "placeholder": "",
-            "new_lines": ""
-        },
-        {
-            "key": "field_6a0fb09fdede3",
-            "label": "Features",
-            "name": "features",
-            "aria-label": "",
-            "type": "textarea",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "allow_in_bindings": 0,
-            "rows": "",
-            "placeholder": "",
-            "new_lines": ""
         },
         {
             "key": "field_6a0fb0acdede4",
@@ -233,5 +191,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1779421047
+    "modified": 1779437588
 }

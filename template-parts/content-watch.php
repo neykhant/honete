@@ -11,12 +11,27 @@ $title = get_the_title();
 
 $galleries = get_field('watch_gallery', $watch_id) ?? [];
 $description = get_field('description', $watch_id) ?? '';
-$watch_attributes = get_field('watch_attributes', $watch_id) ?? [];
+$watch_attributes = get_field('watch_attributes', $watch_id) ?? '';
 
 $specifications = get_field('specifications', $watch_id) ?? '';
 $features = get_field('features', $watch_id) ?? '';
 
+$product_details = get_field('product_details', $watch_id) ?? [];
+
 $liked_watches = get_field('you_might_also_like', $watch_id) ?? [];
+
+// get latest 3 watches
+$args = [
+    'post_type' => 'watch',
+    'post_status' => 'publish',
+    'posts_per_page' => 3,
+    'orderby' => 'date',
+    'order' => 'DESC',
+];
+
+$watch_query = new WP_Query($args);
+
+
 
 ?>
 <div class="py-5 w-full bg-light-grey">
@@ -125,11 +140,27 @@ $liked_watches = get_field('you_might_also_like', $watch_id) ?? [];
                     <div class="text-black heading1 font-secondary font-semibold leading-120"><?= esc_html($title); ?></div>
                     <div class="text-black-80 text-body-lg font-primary leading-150 font-normal"><?= esc_html($description); ?></div>
                     <div class="text-black-60 text-body-md font-primary leading-150 font-normal">
-                        <?php foreach ($watch_attributes as $attribute): ?>
-                            <?= esc_html($attribute['label'] . ': ' . $attribute['value']); ?> </br>
-                        <?php endforeach; ?>
+                        <?= $watch_attributes ?>
                     </div>
-                    <div class="accordion-item-product-detail mt-5 flex flex-col items-start justify-center ">
+                    <?php foreach ($product_details as $index => $product_detail): ?>
+                        <div class="accordion-item-product-detail <?php echo $index == 0 ? 'mt-5' : 'mt-0' ?> flex flex-col items-start justify-center ">
+                            <div class="title-1 transition-all duration-500 flex justify-between
+                                 bg-light-grey items-center  cursor-pointer p-2 lg:p-5 w-full
+                                  text-black heading5 font-secondary font-semibold leading-120">
+                                <span><?= $product_detail['title'] ?></span>
+                                <img src="<?= get_template_directory_uri() ?>/public/images/icons/mminus.svg"
+                                    alt="hha-f" class="block  icon-minus aspect-[24/24] ">
+                                <img src="<?= get_template_directory_uri() ?>/public/images/icons/pplus.svg"
+                                    alt="hha-f" class="hidden icon-plus  aspect-[24/24] ">
+                            </div>
+
+                            <div class="content px-5  overflow-hidden max-h-0 transition-all duration-500 text-black-80
+                            text-body-md font-normal leading-150 font-primary" style="max-height:200px;">
+                                <?= $product_detail['description'] ?>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                    <!-- <div class="accordion-item-product-detail mt-5 flex flex-col items-start justify-center ">
                         <div class="title-1 transition-all duration-500 flex justify-between
                                  bg-light-grey items-center  cursor-pointer p-2 lg:p-5 w-full
                                   text-black heading5 font-secondary font-semibold leading-120">
@@ -145,11 +176,12 @@ $liked_watches = get_field('you_might_also_like', $watch_id) ?? [];
                             <?= esc_html($specifications); ?>
                         </div>
                     </div>
-                    <div class="accordion-item-product-detail mt-0 flex flex-col items-start justify-center ">
+
+                    <div class="accordion-item-product-detail mt-5 flex flex-col items-start justify-center ">
                         <div class="title-1 transition-all duration-500 flex justify-between
                                  bg-light-grey items-center  cursor-pointer p-2 lg:p-5 w-full
                                   text-black heading5 font-secondary font-semibold leading-120">
-                            <span>Features</span>
+                            <span>Specifications</span>
                             <img src="<?= get_template_directory_uri() ?>/public/images/icons/mminus.svg"
                                 alt="hha-f" class="block  icon-minus aspect-[24/24] ">
                             <img src="<?= get_template_directory_uri() ?>/public/images/icons/pplus.svg"
@@ -158,21 +190,34 @@ $liked_watches = get_field('you_might_also_like', $watch_id) ?? [];
 
                         <div class="content px-5  overflow-hidden max-h-0 transition-all duration-500 text-black-80
                             text-body-md font-normal leading-150 font-primary" style="max-height:200px;">
-                            <?= esc_html($features); ?>
+                            <?= esc_html($specifications); ?>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
             </div>
             <div class="pt-5 lg:pt-10 2xl:pt-20 6xl:pt-100">
                 <div class="text-black heading3 font-secondary font-semibold mb-10 text-center leading-120">You Might Also Like</div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-[60px]">
-                    <?php foreach ($liked_watches as $watch): ?>
-                        <div class="flex overflow-hidden group flex-col items-center gap-5 cursor-pointer" onClick="location.href='<?= get_permalink($watch->ID); ?>'">
-                            <img src="<?= esc_url(get_the_post_thumbnail_url($watch->ID, 'medium')); ?>"
-                                alt="header-f" class="object-cover group-hover:scale-105 transition-all duration-300  aspect-[480/372] ">
-                            <div class="line-clamp-2 text-black font-secondary heading5 font-semibold leading-120"><?= esc_html(get_the_title($watch->ID)); ?></div>
-                        </div>
-                    <?php endforeach; ?>
+                    <?php if ($liked_watches == false || count($liked_watches) == 0): ?>
+                        <?php foreach ($watch_query->get_posts() as $watch): ?>
+                            <a href="<?= get_permalink($watch->ID); ?>" class="flex overflow-hidden group flex-col items-center gap-5 cursor-pointer">
+                                <img src="<?= esc_url(get_the_post_thumbnail_url($watch->ID, 'medium')); ?>"
+                                    alt="header-f" class="object-cover group-hover:scale-105 transition-all duration-300  aspect-[480/372] ">
+                                <div class="line-clamp-2 text-black font-secondary heading5 font-semibold leading-120"><?= esc_html(get_the_title($watch->ID)); ?></div>
+                            </a>
+                        <?php endforeach; ?>
+                        <?php wp_reset_postdata(); ?>
+
+                    <?php else: ?>
+                        <?php foreach ($liked_watches as $watch): ?>
+                            <a href="<?= get_permalink($watch->ID); ?>" class="flex overflow-hidden group flex-col items-center gap-5 cursor-pointer">
+                                <img src="<?= esc_url(get_the_post_thumbnail_url($watch->ID, 'medium')); ?>"
+                                    alt="header-f" class="object-cover group-hover:scale-105 transition-all duration-300  aspect-[480/372] ">
+                                <div class="line-clamp-2 text-black font-secondary heading5 font-semibold leading-120"><?= esc_html(get_the_title($watch->ID)); ?></div>
+                            </a>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+
                 </div>
             </div>
         </div>

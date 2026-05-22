@@ -11,12 +11,24 @@ $title = get_the_title();
 
 $galleries = get_field('jewelry_gallery', $jewelry_id) ?? [];
 $description = get_field('description', $jewelry_id) ?? '';
-$jewelry_attributes = get_field('jewelry_attributes', $jewelry_id) ?? [];
+$jewelry_attributes = get_field('jewelry_attributes', $jewelry_id) ?? "";
 
 $specifications = get_field('specifications', $jewelry_id) ?? '';
 $features = get_field('features', $jewelry_id) ?? '';
 
+$product_details = get_field('product_details', $jewelry_id) ?? [];
+
 $liked_jewelry = get_field('you_might_also_like', $jewelry_id) ?? [];
+
+$args = [
+    'post_type' => 'jewelry',
+    'post_status' => 'publish',
+    'posts_per_page' => 3,
+    'orderby' => 'date',
+    'order' => 'DESC',
+];
+
+$jewelry_query = new WP_Query($args);
 
 
 ?>
@@ -32,7 +44,7 @@ $liked_jewelry = get_field('you_might_also_like', $jewelry_id) ?? [];
     <div class="container-base">
         <div class="container-md">
             <button onclick="history.back()"
-                class="text-black-80 hover:text-primary-orange group transition-all duration-300 flex justify-between items-center text-center text-button font-secondary font-semibold leading-100" onclick="history.back()">
+                class="text-black-80 hover:text-primary-orange group transition-all duration-300 flex justify-between items-center text-center text-button font-secondary font-semibold leading-100">
                 <svg class="group-hover:text-primary-orange transition-all duration-300 text-[#333333]" xmlns="http://www.w3.org/2000/svg" width="6" height="10" viewBox="0 0 6 10" fill="none">
                     <path d="M4.75526 5.13954e-05L-0.000571789 4.75589L4.75526 9.51172L5.93359 8.33339L2.35609 4.75589L5.93359 1.17839L4.75526 5.13954e-05Z"
                         fill="currentColor" />
@@ -126,54 +138,51 @@ $liked_jewelry = get_field('you_might_also_like', $jewelry_id) ?? [];
                     <div class="text-black heading1 font-secondary font-semibold leading-120"><?= esc_html($title); ?></div>
                     <div class="text-black-80 text-body-lg font-primary leading-150 font-normal"><?= esc_html($description); ?></div>
                     <div class="text-black-60 text-body-md font-primary leading-150 font-normal">
-                        <?php foreach ($jewelry_attributes as $attribute): ?>
-                            <?= esc_html($attribute['label'] . ': ' . $attribute['value']); ?> </br>
-                        <?php endforeach; ?>
+                        <?= $jewelry_attributes ?>
                     </div>
-                    <div class="accordion-item-product-detail mt-5 flex flex-col items-start justify-center ">
-                        <div class="title-1 transition-all duration-500 flex justify-between
+                    <?php foreach ($product_details as $index => $product_detail): ?>
+                        <div class="accordion-item-product-detail <?php echo $index == 0 ? 'mt-5' : 'mt-0' ?> flex flex-col items-start justify-center ">
+                            <div class="title-1 transition-all duration-500 flex justify-between
                                  bg-light-grey items-center  cursor-pointer p-2 lg:p-5 w-full
                                   text-black heading5 font-secondary font-semibold leading-120">
-                            <span>Specifications</span>
-                            <img src="<?= get_template_directory_uri() ?>/public/images/icons/mminus.svg"
-                                alt="hha-f" class="block  icon-minus aspect-[24/24] ">
-                            <img src="<?= get_template_directory_uri() ?>/public/images/icons/pplus.svg"
-                                alt="hha-f" class="hidden icon-plus  aspect-[24/24] ">
-                        </div>
+                                <span><?= $product_detail['title'] ?></span>
+                                <img src="<?= get_template_directory_uri() ?>/public/images/icons/mminus.svg"
+                                    alt="hha-f" class="block  icon-minus aspect-[24/24] ">
+                                <img src="<?= get_template_directory_uri() ?>/public/images/icons/pplus.svg"
+                                    alt="hha-f" class="hidden icon-plus  aspect-[24/24] ">
+                            </div>
 
-                        <div class="content px-5  overflow-hidden max-h-0 transition-all duration-500 text-black-80
+                            <div class="content px-5  overflow-hidden max-h-0 transition-all duration-500 text-black-80
                             text-body-md font-normal leading-150 font-primary" style="max-height:200px;">
-                            <?= esc_html($specifications); ?>
+                                <?= $product_detail['description'] ?>
+                            </div>
                         </div>
-                    </div>
-                    <div class="accordion-item-product-detail mt-0 flex flex-col items-start justify-center ">
-                        <div class="title-1 transition-all duration-500 flex justify-between
-                                 bg-light-grey items-center  cursor-pointer p-2 lg:p-5 w-full
-                                  text-black heading5 font-secondary font-semibold leading-120">
-                            <span>Features</span>
-                            <img src="<?= get_template_directory_uri() ?>/public/images/icons/mminus.svg"
-                                alt="hha-f" class="block  icon-minus aspect-[24/24] ">
-                            <img src="<?= get_template_directory_uri() ?>/public/images/icons/pplus.svg"
-                                alt="hha-f" class="hidden icon-plus  aspect-[24/24] ">
-                        </div>
-
-                        <div class="content px-5  overflow-hidden max-h-0 transition-all duration-500 text-black-80
-                            text-body-md font-normal leading-150 font-primary" style="max-height:200px;">
-                            <?= esc_html($features); ?>
-                        </div>
-                    </div>
+                    <?php endforeach; ?>
                 </div>
             </div>
             <div class="pt-5 lg:pt-10 2xl:pt-20 6xl:pt-100">
                 <div class="text-black heading3 font-secondary font-semibold mb-10 text-center leading-120">You Might Also Like</div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-[60px]">
-                    <?php foreach ($liked_jewelry as $jewelry): ?>
-                        <div class="flex overflow-hidden group flex-col items-center gap-5 cursor-pointer" onClick="location.href='<?= get_permalink($jewelry->ID); ?>'">
-                            <img src="<?= esc_url(get_the_post_thumbnail_url($jewelry->ID, 'medium')); ?>"
-                                alt="header-f" class="object-cover group-hover:scale-105 transition-all duration-300  aspect-[480/372] ">
-                            <div class="line-clamp-2 text-black font-secondary heading5 font-semibold leading-120"><?= esc_html(get_the_title($jewelry->ID)); ?></div>
-                        </div>
-                    <?php endforeach; ?>
+                    <?php if ($liked_jewelry == false || count($liked_jewelry) == 0): ?>
+                        <?php foreach ($jewelry_query->get_posts() as $jewelry): ?>
+                            <a href="<?= get_permalink($jewelry->ID); ?>" class="flex overflow-hidden group flex-col items-center gap-5 cursor-pointer">
+                                <img src="<?= esc_url(get_the_post_thumbnail_url($jewelry->ID, 'medium')); ?>"
+                                    alt="header-f" class="object-cover group-hover:scale-105 transition-all duration-300  aspect-[480/372] ">
+                                <div class="line-clamp-2 text-black font-secondary heading5 font-semibold leading-120"><?= esc_html(get_the_title($jewelry->ID)); ?></div>
+                            </a>
+                        <?php endforeach; ?>
+                        <?php wp_reset_postdata(); ?>
+
+                    <?php else: ?>
+                        <?php foreach ($liked_jewelry as $jewelry): ?>
+                            <a href="<?= get_permalink($jewelry->ID); ?>" class="flex overflow-hidden group flex-col items-center gap-5 cursor-pointer">
+                                <img src="<?= esc_url(get_the_post_thumbnail_url($jewelry->ID, 'medium')); ?>"
+                                    alt="header-f" class="object-cover group-hover:scale-105 transition-all duration-300  aspect-[480/372] ">
+                                <div class="line-clamp-2 text-black font-secondary heading5 font-semibold leading-120"><?= esc_html(get_the_title($jewelry->ID)); ?></div>
+                            </a>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+
                 </div>
             </div>
         </div>

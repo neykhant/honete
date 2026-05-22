@@ -8,6 +8,7 @@ include get_template_directory() . '/template-parts/register.php';
 include get_template_directory() . '/resources/php/generate-breadcrumb.php';
 include get_template_directory() . '/resources/php/update-dashboard-logo.php';
 include get_template_directory() . '/resources/php/share-links.php';
+include get_template_directory() . '/resources/php/product-list-pagination.php';
 
 /**
  * Theme setup.

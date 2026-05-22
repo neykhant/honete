@@ -22,9 +22,13 @@ $search_keyword = isset($_GET['search'])
     ? sanitize_text_field($_GET['search'])
     : '';
 
+$paged = honnete_get_product_list_paged();
+
 $args = [
     'post_type' => 'watch',
-    'posts_per_page' => -1,
+    'post_status'    => 'publish',
+    'posts_per_page' => 10,
+    'paged' => $paged,
     's' => $search_keyword,
     'tax_query' => [
         'relation' => 'AND',
@@ -78,6 +82,29 @@ $genders = get_terms([
     'hide_empty' => false,
 ]);
 
+$pagination_add_args = [];
+
+if ($search_keyword !== '') {
+    $pagination_add_args['search'] = $search_keyword;
+}
+
+if (!empty($selected_materials)) {
+    $pagination_add_args['materials'] = $selected_materials;
+}
+
+if (!empty($selected_types)) {
+    $pagination_add_args['types'] = $selected_types;
+}
+
+if (!empty($selected_genders)) {
+    $pagination_add_args['genders'] = $selected_genders;
+}
+
+$pagination_links = honnete_get_product_list_paginate_links(
+    $watch_query,
+    $pagination_add_args,
+    $paged
+);
 
 ?>
 
@@ -175,7 +202,7 @@ $genders = get_terms([
                     <div class="grid grid-cols-3 justify-between gap-y-10 gap-x-5">
                         <?php if ($watch_query->have_posts()) : ?>
                             <?php while ($watch_query->have_posts()) : $watch_query->the_post(); ?>
-                                <div class="flex overflow-hidden group flex-col items-center gap-5 cursor-pointer" onClick="location.href='<?= get_permalink(); ?>'">
+                                <a href="<?= get_permalink(); ?>" class="flex overflow-hidden group flex-col items-center gap-5 cursor-pointer">
                                     <?php if (has_post_thumbnail()) : ?>
                                         <img src="<?php the_post_thumbnail_url('medium'); ?>"
                                             alt="header-f" class="object-cover group-hover:scale-105 transition-all duration-300  aspect-[373/372] ">
@@ -184,10 +211,22 @@ $genders = get_terms([
                                             alt="header-f" class="object-cover group-hover:scale-105 transition-all duration-300  aspect-[373/372] ">
                                     <?php endif; ?>
                                     <div class="line-clamp-2 text-black font-secondary heading5 font-semibold leading-120"><?= the_title() ?></div>
-                                </div>
+                                </a>
                             <?php endwhile; ?>
+                            <?php wp_reset_postdata(); ?>
                         <?php endif; ?>
                     </div>
+                    <?php if (!empty($pagination_links)) : ?>
+                        <nav class="mt-10" aria-label="<?php esc_attr_e('Jewelry list pagination', 'honnete-wp'); ?>">
+                            <ul class="flex flex-wrap items-center gap-2">
+                                <?php foreach ($pagination_links as $link) : ?>
+                                    <li class="text-body-md font-primary leading-150 text-black-80">
+                                        <?php echo wp_kses_post($link); ?>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </nav>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -229,30 +268,28 @@ $genders = get_terms([
                     genders.push(item.value);
                 });
 
-            let url = new URL(window.location.href);
+            // ALWAYS go back to first page
+            let baseUrl = window.location.origin + window.location.pathname
+                .replace(/\/page\/\d+\//, '/');
 
-            // clear old params
-            url.searchParams.delete('materials[]');
-            url.searchParams.delete('types[]');
-            url.searchParams.delete('genders[]');
-            url.searchParams.delete('search');
+            let url = new URL(baseUrl);
 
-            // search keyword
+            // search
             if (searchInput.value.trim() !== '') {
                 url.searchParams.set('search', searchInput.value.trim());
             }
 
-            // append materials
+            // materials
             materials.forEach((value) => {
                 url.searchParams.append('materials[]', value);
             });
 
-            // append types
+            // types
             types.forEach((value) => {
                 url.searchParams.append('types[]', value);
             });
 
-            // append genders
+            // genders
             genders.forEach((value) => {
                 url.searchParams.append('genders[]', value);
             });
