@@ -6,15 +6,17 @@
  * @param array $block The block settings and attributes.
  */
 
-$text = !empty(get_field('text')) ? get_field('text') : 'Your text here...';
+$heading = !empty(get_field('heading')) ? get_field('heading') : 'Your heading here...';
+$sub_heading = !empty(get_field('sub_heading')) ? get_field('sub_heading') : 'Your sub_heading here...';
+
 
 ?>
 
 <div class="py-[40px] lg:py-[80px] bg-primary-dark-grey">
     <div class="container-base">
         <div class="container-sm">
-            <h1 class="text-logo-orange text-center mb-5 text-eyebrow font-semibold leading-100 uppercase font-secondary">Our Product</h1>
-            <h2 class="text-white heading1 text-center leading-120 font-secondary font-semibold">Watch</h2>
+            <h1 class="text-logo-orange text-center mb-5 text-eyebrow font-semibold leading-100 uppercase font-secondary"><?php echo esc_html($heading); ?></h1>
+            <h2 class="text-white heading1 text-center leading-120 font-secondary font-semibold"><?php echo esc_html($sub_heading); ?></h2>
         </div>
     </div>
 </div>

@@ -1,0 +1,15 @@
+{
+  "name": "vo-custom-blocks/jewelry-list",
+  "title": "jewelry-list",
+  "description": "A custom jewelry-list block - example",
+  "category": "vo-custom-blocks",
+  "icon": "block-default",
+  "keywords": ["jewelry-list"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "jewelry-list.php"
+  },
+  "supports": {
+    "anchor": true
+  }
+}
