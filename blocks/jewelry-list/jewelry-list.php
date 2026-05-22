@@ -22,12 +22,8 @@ $search_keyword = isset($_GET['search'])
     ? sanitize_text_field($_GET['search'])
     : '';
 
-$paged = max(1, get_query_var('paged'));
-
 $args = [
     'post_type' => 'jewelry',
-    'posts_per_page' => 2,
-    'paged'          => $paged,
     'post_status'    => 'publish',
     's' => $search_keyword,
     'tax_query' => [
@@ -190,12 +186,7 @@ $genders = get_terms([
                                     <div class="line-clamp-2 text-black font-secondary heading5 font-semibold leading-120"><?= the_title() ?></div>
                                 </div>
                             <?php endwhile; ?>
-                            <?php echo paginate_links([
-                                'total'   => $watch_query->max_num_pages,
-                                'current' => $paged,
-                            ]);
-
-                            wp_reset_postdata(); ?>
+                            
                         <?php endif; ?>
                     </div>
                 </div>
