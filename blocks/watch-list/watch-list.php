@@ -114,6 +114,10 @@ $pagination_links = honnete_get_product_list_paginate_links(
         <div class="container-md">
             <div class="flex justify-between items-start gap-[60px]">
                 <div class="w-[25%] grid grid-cols-1 gap-10">
+                    <div class="flex gap-2">
+                        <p class="underline cursor-pointer" id="clear-all">Clear All</p>
+                        <img src="<?= get_template_directory_uri() ?>/public/images/icons/system-uicons_reset.svg" alt="">
+                    </div>
                     <input
                         type="text"
                         id="watch-search"
@@ -237,6 +241,10 @@ $pagination_links = honnete_get_product_list_paginate_links(
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('clear-all').addEventListener('click', function() {
+            // Remove all query parameters and reload page
+            window.location.href = window.location.pathname;
+        });
 
         const allCheckboxes = document.querySelectorAll(
             '.watch-material-filter, .watch-type-filter, .watch-gender-filter'
