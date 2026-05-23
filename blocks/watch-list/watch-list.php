@@ -112,94 +112,115 @@ $pagination_links = honnete_get_product_list_paginate_links(
 <div block-name="watch-list" class="py-5 lg:py-10 2xl:py-20 6xl:py-100">
     <div class="container-base">
         <div class="container-md">
-            <div class="flex justify-between items-start gap-[60px]">
-                <div class="w-[25%] grid grid-cols-1 gap-10">
-                    <input
-                        type="text"
-                        id="watch-search"
-                        value="<?= esc_attr($search_keyword); ?>"
-                        class="w-full focus:outline-none border border-black-20 p-6 text-black-80 font-primary text-body-md font-normal leading-150"
-                        placeholder="Search by keyword...">
-                    <div class="grid grid-cols-1 gap-3">
-                        <div class="text-primary-dark-grey text-eyebrow flex justify-between  items-center font-secondary uppercase font-semibold leading-100">Watch Materials
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
+            <div class="flex flex-col lg:flex-row justify-between items-start gap-[60px]">
+                <div class="w-full lg:w-[25%] grid grid-cols-1 gap-10">
+                    <div class="relative">
+                        <input
+                            type="text"
+                            id="watch-search"
+                            value="<?= esc_attr($search_keyword); ?>"
+                            class="w-full focus:outline-none border border-black-20 px-6 placeholder:text-black-80 py-4 text-black-80 font-primary text-body-md font-normal leading-150"
+                            placeholder="Search by keyword...">
+                        <svg class="block absolute right-6 top-1/2 -translate-y-1/2" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <path d="M16.6 18L10.3 11.7C9.8 12.1 9.225 12.4167 8.575 12.65C7.925 12.8833 7.23333 13 6.5 13C4.68333 13 3.14583 12.3708 1.8875 11.1125C0.629167 9.85417 0 8.31667 0 6.5C0 4.68333 0.629167 3.14583 1.8875 1.8875C3.14583 0.629167 4.68333 0 6.5 0C8.31667 0 9.85417 0.629167 11.1125 1.8875C12.3708 3.14583 13 4.68333 13 6.5C13 7.23333 12.8833 7.925 12.65 8.575C12.4167 9.225 12.1 9.8 11.7 10.3L18 16.6L16.6 18ZM6.5 11C7.75 11 8.8125 10.5625 9.6875 9.6875C10.5625 8.8125 11 7.75 11 6.5C11 5.25 10.5625 4.1875 9.6875 3.3125C8.8125 2.4375 7.75 2 6.5 2C5.25 2 4.1875 2.4375 3.3125 3.3125C2.4375 4.1875 2 5.25 2 6.5C2 7.75 2.4375 8.8125 3.3125 9.6875C4.1875 10.5625 5.25 11 6.5 11Z" fill="black" />
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-1 gap-3 filter-item">
+                        <div class="text-primary-dark-grey filter-toggle cursor-pointer text-eyebrow flex justify-between  items-center font-secondary uppercase font-semibold leading-100">Watch Materials
+                            <svg
+                                class="filter-svg transition-transform duration-300"
+                                xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
                                 <path d="M6 7.4L0 1.4L1.4 0L6 4.6L10.6 0L12 1.4L6 7.4Z" fill="#3E3C3C" />
                             </svg>
                         </div>
-                        <div class=" justify-self-start inline-block text-body-md font-primary 
+                        <div class="w-full h-[1px] bg-black-20 mb-[2px]"></div>
+                        <div class="filter-content overflow-hidden transition-all duration-300">
+                            <div class=" justify-self-start inline-block text-body-md font-primary 
                          underline hover:underline-offset-2 text-logo-orange  transition-all duration-300 cursor-pointer font-normal leading-150">View All </div>
-                        <?php foreach ($materials as $material): ?>
-                            <label class="text-black cursor-pointer block">
-                                <input
-                                    type="checkbox"
-                                    class="watch-material-filter"
-                                    value="<?= esc_attr($material->slug); ?>"
 
-                                    <?= (
-                                        isset($_GET['materials']) &&
-                                        in_array($material->slug, (array) $_GET['materials'])
-                                    ) ? 'checked' : ''; ?>>
+                            <?php foreach ($materials as $material): ?>
+                                <label class="text-black cursor-pointer block">
+                                    <input
+                                        type="checkbox"
+                                        class="watch-material-filter"
+                                        value="<?= esc_attr($material->slug); ?>"
 
-                                <?= esc_html($material->name); ?>
-                            </label>
+                                        <?= (
+                                            isset($_GET['materials']) &&
+                                            in_array($material->slug, (array) $_GET['materials'])
+                                        ) ? 'checked' : ''; ?>>
 
-                        <?php endforeach; ?>
+                                    <?= esc_html($material->name); ?>
+                                </label>
+
+                            <?php endforeach; ?>
+                        </div>
                     </div>
-                    <div class="grid grid-cols-1 gap-3">
-                        <div class="text-primary-dark-grey flex justify-between items-center text-eyebrow font-secondary uppercase font-semibold leading-100">Types
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                    <div class="grid grid-cols-1 gap-3 filter-item">
+                        <div class="text-primary-dark-grey cursor-pointer filter-toggle  flex justify-between items-center text-eyebrow font-secondary uppercase font-semibold leading-100">Types
+                            <svg
+                                class="filter-svg transition-transform duration-300"
+                                xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
                                 <path d="M6 7.4L0 1.4L1.4 0L6 4.6L10.6 0L12 1.4L6 7.4Z" fill="#3E3C3C" />
                             </svg>
                         </div>
-                        <?php foreach ($types as $type): ?>
+                        <div class="w-full h-[1px] bg-black-20 mb-[2px]"></div>
+                        <div class="filter-content overflow-hidden transition-all duration-300">
+                            <?php foreach ($types as $type): ?>
 
-                            <label class="text-black cursor-pointer block">
+                                <label class="text-black cursor-pointer block">
 
-                                <input
-                                    type="checkbox"
-                                    class="watch-type-filter"
-                                    value="<?= esc_attr($type->slug); ?>"
+                                    <input
+                                        type="checkbox"
+                                        class="watch-type-filter"
+                                        value="<?= esc_attr($type->slug); ?>"
 
-                                    <?= (
-                                        isset($_GET['types']) &&
-                                        in_array($type->slug, (array) $_GET['types'])
-                                    ) ? 'checked' : ''; ?>>
+                                        <?= (
+                                            isset($_GET['types']) &&
+                                            in_array($type->slug, (array) $_GET['types'])
+                                        ) ? 'checked' : ''; ?>>
 
-                                <?= esc_html($type->name); ?>
+                                    <?= esc_html($type->name); ?>
 
-                            </label>
+                                </label>
 
-                        <?php endforeach; ?>
+                            <?php endforeach; ?>
+                        </div>
                     </div>
-                    <div class="grid grid-cols-1 gap-3">
-                        <div class="text-primary-dark-grey flex justify-between items-center text-eyebrow font-secondary uppercase font-semibold leading-100">Genders
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                    <div class="grid grid-cols-1 gap-3 filter-item">
+                        <div class="text-primary-dark-grey filter-toggle cursor-pointer flex justify-between items-center text-eyebrow font-secondary uppercase font-semibold leading-100">Genders
+                            <svg
+                                class="filter-svg transition-transform duration-300"
+                                xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
                                 <path d="M6 7.4L0 1.4L1.4 0L6 4.6L10.6 0L12 1.4L6 7.4Z" fill="#3E3C3C" />
                             </svg>
                         </div>
-                        <?php foreach ($genders as $gender): ?>
+                        <div class="w-full h-[1px] bg-black-20 mb-[2px]"></div>
+                        <div class="filter-content overflow-hidden transition-all duration-300">
+                            <?php foreach ($genders as $gender): ?>
 
-                            <label class="text-black cursor-pointer block">
+                                <label class="text-black cursor-pointer block">
 
-                                <input
-                                    type="checkbox"
-                                    class="watch-gender-filter"
-                                    value="<?= esc_attr($gender->slug); ?>"
+                                    <input
+                                        type="checkbox"
+                                        class="watch-gender-filter"
+                                        value="<?= esc_attr($gender->slug); ?>"
 
-                                    <?= (
-                                        isset($_GET['genders']) &&
-                                        in_array($gender->slug, (array) $_GET['genders'])
-                                    ) ? 'checked' : ''; ?>>
+                                        <?= (
+                                            isset($_GET['genders']) &&
+                                            in_array($gender->slug, (array) $_GET['genders'])
+                                        ) ? 'checked' : ''; ?>>
 
-                                <?= esc_html($gender->name); ?>
+                                    <?= esc_html($gender->name); ?>
 
-                            </label>
+                                </label>
 
-                        <?php endforeach; ?>
+                            <?php endforeach; ?>
+                        </div>
                     </div>
                 </div>
-                <div class="w-[70%]">
-                    <div class="grid grid-cols-3 justify-between gap-y-10 gap-x-5">
+                <div class="w-full lg:w-[70%]">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 justify-between gap-y-10 gap-x-5">
                         <?php if ($watch_query->have_posts()) : ?>
                             <?php while ($watch_query->have_posts()) : $watch_query->the_post(); ?>
                                 <a href="<?= get_permalink(); ?>" class="flex overflow-hidden group flex-col items-center gap-5 cursor-pointer">
@@ -217,10 +238,10 @@ $pagination_links = honnete_get_product_list_paginate_links(
                         <?php endif; ?>
                     </div>
                     <?php if (!empty($pagination_links)) : ?>
-                        <nav class="mt-10" aria-label="<?php esc_attr_e('Jewelry list pagination', 'honnete-wp'); ?>">
-                            <ul class="flex flex-wrap items-center gap-2">
+                        <nav class="mt-[60px]" aria-label="<?php esc_attr_e('Jewelry list pagination', 'honnete-wp'); ?>">
+                            <ul class="flex flex-wrap justify-center text-center items-center">
                                 <?php foreach ($pagination_links as $link) : ?>
-                                    <li class="text-body-md font-primary leading-150 text-black-80">
+                                    <li class="text-body-md flex jusctify-center items-center pagination-text  mr-[10px] last:mr-0 font-primary leading-150 text-black-80">
                                         <?php echo wp_kses_post($link); ?>
                                     </li>
                                 <?php endforeach; ?>
@@ -316,5 +337,28 @@ $pagination_links = honnete_get_product_list_paginate_links(
 
         });
 
+    });
+
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+
+        const filterItems = document.querySelectorAll('.filter-item');
+
+        filterItems.forEach((item) => {
+
+            const toggle = item.querySelector('.filter-toggle');
+            const content = item.querySelector('.filter-content');
+            const icon = item.querySelector('.filter-svg');
+
+            toggle.addEventListener('click', () => {
+                console.log("sdf", content);
+                content.classList.toggle('max-h-0');
+                // content.classList.toggle('max-h-[500px]');
+
+                icon.classList.toggle('rotate-180');
+            });
+
+        });
     });
 </script>
