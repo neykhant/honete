@@ -130,80 +130,94 @@ $pagination_links = honnete_get_product_list_paginate_links(
                                 <path d="M6 7.4L0 1.4L1.4 0L6 4.6L10.6 0L12 1.4L6 7.4Z" fill="#3E3C3C" />
                             </svg>
                         </div>
-                        <div class=" justify-self-start inline-block text-body-md font-primary 
+                        <div class="w-full h-[1px] bg-black-20 mb-[2px]"></div>
+                        <div class="filter-content overflow-hidden transition-all duration-300">
+                            <div class=" justify-self-start inline-block text-body-md font-primary 
                          underline hover:underline-offset-2 text-logo-orange  transition-all duration-300 cursor-pointer font-normal leading-150">View All </div>
-                        <?php foreach ($materials as $material): ?>
-                            <label class="text-black cursor-pointer block">
-                                <input
-                                    type="checkbox"
-                                    class="watch-material-filter"
-                                    value="<?= esc_attr($material->slug); ?>"
 
-                                    <?= (
-                                        isset($_GET['materials']) &&
-                                        in_array($material->slug, (array) $_GET['materials'])
-                                    ) ? 'checked' : ''; ?>>
+                            <?php foreach ($materials as $material): ?>
+                                <label class="text-black cursor-pointer block">
+                                    <input
+                                        type="checkbox"
+                                        class="watch-material-filter"
+                                        value="<?= esc_attr($material->slug); ?>"
 
-                                <?= esc_html($material->name); ?>
-                            </label>
+                                        <?= (
+                                            isset($_GET['materials']) &&
+                                            in_array($material->slug, (array) $_GET['materials'])
+                                        ) ? 'checked' : ''; ?>>
 
-                        <?php endforeach; ?>
+                                    <?= esc_html($material->name); ?>
+                                </label>
+
+                            <?php endforeach; ?>
+                        </div>
                     </div>
-                    <div class="grid grid-cols-1 gap-3">
-                        <div class="text-primary-dark-grey flex justify-between items-center text-eyebrow font-secondary uppercase font-semibold leading-100">Types
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                    <div class="grid grid-cols-1 gap-3 filter-item">
+                        <div class="text-primary-dark-grey cursor-pointer filter-toggle  flex justify-between items-center text-eyebrow font-secondary uppercase font-semibold leading-100">Types
+                            <svg
+                                class="filter-svg transition-transform duration-300"
+                                xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
                                 <path d="M6 7.4L0 1.4L1.4 0L6 4.6L10.6 0L12 1.4L6 7.4Z" fill="#3E3C3C" />
                             </svg>
                         </div>
-                        <?php foreach ($types as $type): ?>
+                        <div class="w-full h-[1px] bg-black-20 mb-[2px]"></div>
+                        <div class="filter-content overflow-hidden transition-all duration-300">
+                            <?php foreach ($types as $type): ?>
 
-                            <label class="text-black cursor-pointer block">
+                                <label class="text-black cursor-pointer block">
 
-                                <input
-                                    type="checkbox"
-                                    class="watch-type-filter"
-                                    value="<?= esc_attr($type->slug); ?>"
+                                    <input
+                                        type="checkbox"
+                                        class="watch-type-filter"
+                                        value="<?= esc_attr($type->slug); ?>"
 
-                                    <?= (
-                                        isset($_GET['types']) &&
-                                        in_array($type->slug, (array) $_GET['types'])
-                                    ) ? 'checked' : ''; ?>>
+                                        <?= (
+                                            isset($_GET['types']) &&
+                                            in_array($type->slug, (array) $_GET['types'])
+                                        ) ? 'checked' : ''; ?>>
 
-                                <?= esc_html($type->name); ?>
+                                    <?= esc_html($type->name); ?>
 
-                            </label>
+                                </label>
 
-                        <?php endforeach; ?>
+                            <?php endforeach; ?>
+                        </div>
                     </div>
-                    <div class="grid grid-cols-1 gap-3">
-                        <div class="text-primary-dark-grey flex justify-between items-center text-eyebrow font-secondary uppercase font-semibold leading-100">Genders
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                    <div class="grid grid-cols-1 gap-3 filter-item">
+                        <div class="text-primary-dark-grey filter-toggle cursor-pointer flex justify-between items-center text-eyebrow font-secondary uppercase font-semibold leading-100">Genders
+                            <svg
+                                class="filter-svg transition-transform duration-300"
+                                xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
                                 <path d="M6 7.4L0 1.4L1.4 0L6 4.6L10.6 0L12 1.4L6 7.4Z" fill="#3E3C3C" />
                             </svg>
                         </div>
-                        <?php foreach ($genders as $gender): ?>
+                        <div class="w-full h-[1px] bg-black-20 mb-[2px]"></div>
+                        <div class="filter-content overflow-hidden transition-all duration-300">
+                            <?php foreach ($genders as $gender): ?>
 
-                            <label class="text-black cursor-pointer block">
+                                <label class="text-black cursor-pointer block">
 
-                                <input
-                                    type="checkbox"
-                                    class="watch-gender-filter"
-                                    value="<?= esc_attr($gender->slug); ?>"
+                                    <input
+                                        type="checkbox"
+                                        class="watch-gender-filter"
+                                        value="<?= esc_attr($gender->slug); ?>"
 
-                                    <?= (
-                                        isset($_GET['genders']) &&
-                                        in_array($gender->slug, (array) $_GET['genders'])
-                                    ) ? 'checked' : ''; ?>>
+                                        <?= (
+                                            isset($_GET['genders']) &&
+                                            in_array($gender->slug, (array) $_GET['genders'])
+                                        ) ? 'checked' : ''; ?>>
 
-                                <?= esc_html($gender->name); ?>
+                                    <?= esc_html($gender->name); ?>
 
-                            </label>
+                                </label>
 
-                        <?php endforeach; ?>
+                            <?php endforeach; ?>
+                        </div>
                     </div>
                 </div>
-                <div class="w-[70%]">
-                    <div class="grid grid-cols-3 justify-between gap-y-10 gap-x-5">
+                <div class="w-full lg:w-[70%]">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 justify-between gap-y-10 gap-x-5">
                         <?php if ($watch_query->have_posts()) : ?>
                             <?php while ($watch_query->have_posts()) : $watch_query->the_post(); ?>
                                 <a href="<?= get_permalink(); ?>" class="flex overflow-hidden group flex-col items-center gap-5 cursor-pointer">
@@ -221,10 +235,10 @@ $pagination_links = honnete_get_product_list_paginate_links(
                         <?php endif; ?>
                     </div>
                     <?php if (!empty($pagination_links)) : ?>
-                        <nav class="mt-10" aria-label="<?php esc_attr_e('Jewelry list pagination', 'honnete-wp'); ?>">
-                            <ul class="flex flex-wrap items-center gap-2">
+                        <nav class="mt-[60px]" aria-label="<?php esc_attr_e('Jewelry list pagination', 'honnete-wp'); ?>">
+                            <ul class="flex flex-wrap justify-center text-center items-center">
                                 <?php foreach ($pagination_links as $link) : ?>
-                                    <li class="text-body-md font-primary leading-150 text-black-80">
+                                    <li class="text-body-md flex jusctify-center items-center pagination-text  mr-[10px] last:mr-0 font-primary leading-150 text-black-80">
                                         <?php echo wp_kses_post($link); ?>
                                     </li>
                                 <?php endforeach; ?>
@@ -324,5 +338,28 @@ $pagination_links = honnete_get_product_list_paginate_links(
 
         });
 
+    });
+
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+
+        const filterItems = document.querySelectorAll('.filter-item');
+
+        filterItems.forEach((item) => {
+
+            const toggle = item.querySelector('.filter-toggle');
+            const content = item.querySelector('.filter-content');
+            const icon = item.querySelector('.filter-svg');
+
+            toggle.addEventListener('click', () => {
+                console.log("sdf", content);
+                content.classList.toggle('max-h-0');
+                // content.classList.toggle('max-h-[500px]');
+
+                icon.classList.toggle('rotate-180');
+            });
+
+        });
     });
 </script>
