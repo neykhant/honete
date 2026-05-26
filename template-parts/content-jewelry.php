@@ -52,7 +52,7 @@ $product_type = ucwords($segments[0] ?? '');
     </div>
 </div>
 
-<div block-name="product-detail" class="py-5 lg:py-10 2xl:py-20 6xl:py-100">
+<div block-name="product-detail-jewelry" class="py-5 lg:py-10 2xl:py-20 6xl:py-100">
     <div class="container-base">
         <div class="container-md">
             <button onclick="history.back()"
@@ -63,7 +63,7 @@ $product_type = ucwords($segments[0] ?? '');
                 </svg>
                 <span class="ml-[10px]">Back</span>
             </button>
-            <div class="grid grid-cols-1 gap-5 lg:gap-10 3xl:gap-20 lg:grid-cols-2 lg:mt-5 3xl:mt-10 6xl:mt-20">
+            <div class="grid grid-cols-1 gap-5 lg:gap-10 3xl:gap-20 lg:grid-cols-2 mt-5 lg:mt-5 3xl:mt-10 6xl:mt-20">
                 <div class="product-detail-swipper h-auto max-h-max relative">
                     <div style="--swiper-navigation-color: #ED7D31; --swiper-pagination-color: #ED7D31" class="swiper mySwiper2">
                         <div class="swiper-wrapper slider1-wrapper">
