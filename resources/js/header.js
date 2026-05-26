@@ -121,13 +121,39 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!isHome) return; // only run on homepage
 
   const links = document.querySelectorAll("#menu-primary-menu a");
+  const baseUrl = window.location.origin;
 
   links.forEach((link) => {
+    const type = link.dataset.type;
     const url = new URL(link.href);
     const slug = url.pathname.replace(/^\/|\/$/g, ""); // remove /
     console.log("slug", slug);
-    if (slug) {
-      link.setAttribute("href", "#" + slug);
+    // assume "real pages" are not anchors
+    // const isPageLink = !link.href.includes("#") && slug !== "";
+    // console.log("yyy", isPageLink);
+    // console.log("eeee", !link.href.includes("#"));
+    // console.log("ttttt", slug !== "");
+    // link.href = isPageLink ? `${window.location.origin}/${slug}` : `#${slug}`;
+
+    // if (slug) {
+    //   if (slug === "watches") {
+    //     link.href = `${window.location.origin}/${slug}`;
+    //   } else {
+    //     link.href = `#${slug}`;
+    //   }
+    // }
+    // console.log("eeee", link.dataset.type);
+    // REAL PAGE (dynamic from attribute)
+    if (slug.includes("watches") || slug.includes("jewellery")) {
+      link.href = `${baseUrl}/${slug}`;
+      return;
+    }
+
+    // SECTION LINKS
+    if (isHome) {
+      link.href = `#${slug}`;
+    } else {
+      link.href = `${baseUrl}/#${slug}`;
     }
   });
 });
@@ -138,9 +164,7 @@ function smoothScrollTo(targetY, duration = 600) {
   let startTime = null;
 
   function easeInOutQuad(t) {
-    return t < 0.5
-      ? 2 * t * t
-      : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
   }
 
   function animation(currentTime) {
@@ -174,14 +198,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const headerOffset =
         parseInt(
-          getComputedStyle(document.documentElement)
-            .getPropertyValue("--header-height")
+          getComputedStyle(document.documentElement).getPropertyValue(
+            "--header-height",
+          ),
         ) || 0;
 
       const y =
-        target.getBoundingClientRect().top +
-        window.pageYOffset -
-        headerOffset;
+        target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
 
       smoothScrollTo(y, 700);
     });
