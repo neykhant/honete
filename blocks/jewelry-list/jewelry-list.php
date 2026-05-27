@@ -106,7 +106,25 @@ $pagination_links = honnete_get_product_list_paginate_links(
     $paged
 );
 
+$url = $_SERVER['REQUEST_URI'];
+$path = trim($url, '/');
+$segments = explode('/', $path);
+
+$product = $segments[0] ?? '';
+$product_type = ucwords($segments[0] ?? '');
 ?>
+
+<div class="py-5 w-full bg-light-grey">
+    <div class="container-base">
+        <div class="container-md">
+            <nav class="breadcrumbs  event-breadcrumb font-primary text-black-80 font-normal leading-150 text-body-md flex items-center flex-wrap">
+                <a class=" hover:text-black transition-all duration-300" href="<?= home_url() ?>"> <?php echo esc_html__('Home', 'your-text-domain') ?></a>
+                <a class=" hover:text-black transition-all duration-300" href="/<?php echo esc_html($product) ?>">Our Product</a>
+                <div class="text-primary-orange text-body-md font-normal leading-150 font-primary"><?= esc_html($product_type) ?></div>
+            </nav>
+        </div>
+    </div>
+</div>
 
 <div block-name="jewelry-list" class="py-5 lg:py-10 2xl:py-20 6xl:py-100">
     <div class="container-base">
