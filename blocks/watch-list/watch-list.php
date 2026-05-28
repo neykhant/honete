@@ -197,9 +197,9 @@ $product_type = ucwords($segments[0] ?? '');
                                 </svg>
                             </div>
                             <div class="w-full h-[1px] bg-black-20 mb-[2px]"></div>
-                            <div class="filter-content overflow-hidden transition-all duration-300">
+                            <div class="filter-content overflow-hidden transition-all duration-300 flex flex-col justify-between items-start">
                                 <?php foreach ($types as $type): ?>
-                                    <label class="text-black cursor-pointer inline-flex items-center justify-center">
+                                    <label class="text-black cursor-pointer mb-3 last:mb-0 inline-flex items-center justify-center">
                                         <div class="inline-flex items-center cursor-pointer relative mr-2">
                                             <input type="checkbox" name="remember"
                                                 value="<?= esc_attr($type->slug); ?>"
@@ -230,10 +230,10 @@ $product_type = ucwords($segments[0] ?? '');
                                 </svg>
                             </div>
                             <div class="w-full h-[1px] bg-black-20 mb-[2px]"></div>
-                            <div class="filter-content overflow-hidden transition-all duration-300">
+                            <div class="filter-content overflow-hidden transition-all duration-300 flex flex-col justify-between items-start">
                                 <?php foreach ($genders as $gender): ?>
 
-                                    <label class="text-black cursor-pointer inline-flex items-center justify-center">
+                                    <label class="text-black cursor-pointer mb-3 last:mb-0 inline-flex items-center justify-center">
                                         <div class="inline-flex items-center cursor-pointer relative mr-2">
                                             <input type="checkbox" name="remember"
                                                 value="<?= esc_attr($gender->slug); ?>"

@@ -3,7 +3,7 @@
 }
 
 .primary-menu > ul.menu > li:nth-child(3) > a {
-  @apply pointer-events-none;
+  /* @apply pointer-events-none; */
 }
 
 .primary-menu > ul.menu > li {
