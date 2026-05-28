@@ -77,7 +77,7 @@
             "label": "You Might Also Like",
             "name": "you_might_also_like",
             "aria-label": "",
-            "type": "post_object",
+            "type": "relationship",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -93,12 +93,16 @@
                 "publish"
             ],
             "taxonomy": "",
+            "filters": [
+                "search",
+                "post_type"
+            ],
             "return_format": "object",
-            "multiple": 1,
-            "allow_null": 0,
+            "min": "",
+            "max": 3,
             "allow_in_bindings": 0,
+            "elements": "",
             "bidirectional": 0,
-            "ui": 1,
             "bidirectional_target": []
         },
         {
@@ -191,5 +195,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1779437547
+    "modified": 1779939079
 }
