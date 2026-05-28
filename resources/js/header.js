@@ -136,22 +136,37 @@ document.addEventListener("DOMContentLoaded", function () {
     // link.href = isPageLink ? `${window.location.origin}/${slug}` : `#${slug}`;
 
     // if (slug) {
-    //   if (slug === "watches") {
+    //   if (slug === "watch"|| slug === "jewellery") {
     //     link.href = `${window.location.origin}/${slug}`;
+    //     return;
+
     //   } else {
     //     link.href = `#${slug}`;
+    //     return;
+
     //   }
     // }
     // console.log("eeee", link.dataset.type);
     // REAL PAGE (dynamic from attribute)
-    if (slug.includes("watches") || slug.includes("jewellery")) {
-      link.href = `${baseUrl}/${slug}`;
-      return;
-    }
+    console.log("sdfsdf", slug.includes("watch"));
 
     // SECTION LINKS
+    // console.log("sdfsdf2323232", slug.includes("watch"));
+    // if (slug.includes("watches") || slug.includes("jewellery")) {
+    //   link.href = `${baseUrl}/${slug}`;
+    //   return;
+    // }
+    // link.href = `#${slug}`;
     if (isHome) {
-      link.href = `#${slug}`;
+      if (slug) {
+        if (slug.includes("watc") || slug.includes("jew")) {
+          link.href = `${window.location.origin}/${slug}`;
+          return;
+        } else {
+          link.href = `#${slug}`;
+          return;
+        }
+      }
     } else {
       link.href = `${baseUrl}/#${slug}`;
     }
@@ -210,3 +225,4 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+
