@@ -1,13 +1,13 @@
 .pagination-text .page-numbers.current {
-  @apply p-3 text-white duration-300 transition-colors font-bold leading-normal border border-primary-dark-grey bg-primary-dark-grey;
+  @apply p-[18px] flex justify-center items-center text-white duration-300 transition-colors font-bold leading-normal border border-primary-dark-grey bg-primary-dark-grey;
 }
 
 .pagination-text .page-numbers {
-  @apply p-3 border text-primary-dark-grey font-bold leading-normal border-black-20 hover:border-black duration-300 transition-colors;
+  @apply p-[18px] flex justify-center items-center border text-primary-dark-grey h-full max-h-10 w-full  font-bold leading-normal border-black-20 hover:border-black duration-300 transition-colors;
 }
 
 .pagination-text .next.page-numbers {
-  @apply px-3 py-4 hover:border  font-bold leading-normal  hover:border-black duration-300 transition-colors text-[0px];
+  @apply px-[18px] flex justify-center items-center py-[18px]  hover:border  font-bold leading-normal  hover:border-black duration-300 transition-colors text-[0px];
 }
 
 .pagination-text .next.page-numbers::after {
