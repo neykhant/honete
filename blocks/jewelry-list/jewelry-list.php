@@ -27,7 +27,7 @@ $paged = honnete_get_product_list_paged();
 $args = [
     'post_type' => 'jewelry',
     'post_status'    => 'publish',
-    'posts_per_page' => 10,
+    'posts_per_page' => 9,
     'paged' => $paged,
     's' => $search_keyword,
     'tax_query' => [
@@ -204,7 +204,7 @@ $product_type = ucwords($segments[0] ?? '');
                                                     isset($_GET['types']) &&
                                                     in_array($type->slug, (array) $_GET['types'])
                                                 ) ? 'checked' : ''; ?>
-                                                class="peer h-6 w-6 watch-material-filter cursor-pointer transition-all 
+                                                class="peer h-6 w-6 watch-type-filter cursor-pointer transition-all 
                                                 appearance-none rounded-[4px] border border-black-40 checked:bg-primary-orange
                                             checked:border-primary-orange hover:shadow-inpust" id="remember">
                                             <span class="absolute text-white opacity-0 peer-checked:opacity-100 
@@ -240,7 +240,7 @@ $product_type = ucwords($segments[0] ?? '');
                                                     in_array($gender->slug, (array) $_GET['genders'])
                                                 ) ? 'checked' : ''; ?>
 
-                                                class="peer h-6 w-6 watch-material-filter cursor-pointer transition-all 
+                                                class="peer h-6 w-6 watch-gender-filter cursor-pointer transition-all 
                                                 appearance-none rounded-[4px] border border-black-40 checked:bg-primary-orange
                                             checked:border-primary-orange hover:shadow-inpust" id="remember">
                                             <span class="absolute text-white opacity-0 peer-checked:opacity-100 
@@ -273,6 +273,8 @@ $product_type = ucwords($segments[0] ?? '');
                                 </a>
                             <?php endwhile; ?>
                             <?php wp_reset_postdata(); ?>
+                        <?php else : ?>
+                            <div class="col-span-3 text-center text-black-80 font-primary text-body-md font-normal leading-150">No jewelry found.</div>
                         <?php endif; ?>
                     </div>
                     <?php if (!empty($pagination_links)) : ?>
