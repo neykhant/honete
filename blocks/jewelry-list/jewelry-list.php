@@ -126,15 +126,15 @@ $product_type = ucwords($segments[0] ?? '');
     </div>
 </div>
 
-<div block-name="jewelry-list" class="py-5 lg:py-10 2xl:py-20 6xl:py-100">
+<div block-name="jewelry-list" class="py-20 lg:py-10 2xl:py-20 6xl:py-100">
     <div class="container-base">
         <div class="container-md">
             <div class="flex  flex-col lg:flex-row justify-between items-start gap-[60px]">
                 <div class="w-[25%] grid grid-cols-1">
-                    <div class="flex gap-2 mb-5 w-fit group">
+                    <div class="flex gap-2 mb-5 w-fit group justify-center items-center">
                         <p class="group-hover:text-primary-orange duration-300 inline-block mr-[10px] transition-colors underline cursor-pointer text-black-80 text-body-md leading-160 font-semibold font-primary" id="clear-all">Clear All</p>
-                        <img class="block group-hover:hidden aspect-[15/15]" src="<?= get_template_directory_uri() ?>/public/images/icons/system-uicons_reset.svg" alt="">
-                        <img class="hidden group-hover:block aspect-[15/15]" src="<?= get_template_directory_uri() ?>/public/images/icons/system-uicons_reset2.svg" alt="">
+                        <img class="block group-hover:hidden aspect-[15/15] max-h-[15px]" src="<?= get_template_directory_uri() ?>/public/images/icons/system-uicons_reset.svg" alt="">
+                        <img class="hidden group-hover:block aspect-[15/15] max-h-[15px]" src="<?= get_template_directory_uri() ?>/public/images/icons/system-uicons_reset2.svg" alt="">
                     </div>
                     <div class="w-full grid grid-cols-1 gap-10">
                         <div class="relative">
@@ -142,28 +142,28 @@ $product_type = ucwords($segments[0] ?? '');
                                 type="text"
                                 id="watch-search"
                                 value="<?= esc_attr($search_keyword); ?>"
-                                class="w-full focus:outline-none border border-black-20 px-6 placeholder:text-black-80 py-4 text-black-80 font-primary text-body-md font-normal leading-150"
+                                class="w-full focus:outline-none border border-black-20 px-2 xl:px-6 placeholder:text-black-80 py-2 xl:py-4 text-black-80 font-primary text-body-md font-normal leading-150"
                                 placeholder="Search by keyword...">
-                            <svg class="block absolute right-6 top-1/2 -translate-y-1/2" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <svg class="block absolute right-3 xl:right-6 top-1/2 -translate-y-1/2" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                                 <path d="M16.6 18L10.3 11.7C9.8 12.1 9.225 12.4167 8.575 12.65C7.925 12.8833 7.23333 13 6.5 13C4.68333 13 3.14583 12.3708 1.8875 11.1125C0.629167 9.85417 0 8.31667 0 6.5C0 4.68333 0.629167 3.14583 1.8875 1.8875C3.14583 0.629167 4.68333 0 6.5 0C8.31667 0 9.85417 0.629167 11.1125 1.8875C12.3708 3.14583 13 4.68333 13 6.5C13 7.23333 12.8833 7.925 12.65 8.575C12.4167 9.225 12.1 9.8 11.7 10.3L18 16.6L16.6 18ZM6.5 11C7.75 11 8.8125 10.5625 9.6875 9.6875C10.5625 8.8125 11 7.75 11 6.5C11 5.25 10.5625 4.1875 9.6875 3.3125C8.8125 2.4375 7.75 2 6.5 2C5.25 2 4.1875 2.4375 3.3125 3.3125C2.4375 4.1875 2 5.25 2 6.5C2 7.75 2.4375 8.8125 3.3125 9.6875C4.1875 10.5625 5.25 11 6.5 11Z" fill="black" />
                             </svg>
                         </div>
                         <div class="grid grid-cols-1 gap-3 filter-item">
                             <div class="text-primary-dark-grey text-eyebrow cursor-pointer filter-toggle  flex justify-between  items-center font-secondary uppercase font-semibold leading-100">Watch Materials
                                 <svg
-                                    class="filter-svg transition-transform duration-300"
+                                    class="filter-svg transition-transform duration-300 rotate-180"
                                     xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
                                     <path d="M6 7.4L0 1.4L1.4 0L6 4.6L10.6 0L12 1.4L6 7.4Z" fill="#3E3C3C" />
                                 </svg>
                             </div>
                             <div class="w-full h-[1px] bg-black-20 mb-[2px]"></div>
-                            <div class="filter-content overflow-hidden transition-all duration-300">
+                            <div class="filter-content overflow-hidden transition-all duration-300 flex flex-col justify-between items-start">
                                 <!-- <div class=" justify-self-start inline-block text-body-md font-primary 
                                         underline hover:underline-offset-2 text-logo-orange  
                                         transition-all duration-300 cursor-pointer font-normal leading-150">View All </div> -->
 
                                 <?php foreach ($materials as $material): ?>
-                                    <label class="text-black cursor-pointer inline-flex items-center justify-center">
+                                    <label class="text-black cursor-pointer mb-3 last:mb-0 inline-flex items-center justify-center">
                                         <div class="inline-flex items-center cursor-pointer relative mr-2">
                                             <input type="checkbox" name="remember"
                                                 value="<?= esc_attr($material->slug); ?>"
@@ -179,7 +179,7 @@ $product_type = ucwords($segments[0] ?? '');
                                                 <img src="<?php echo get_template_directory_uri(); ?>/public/images/icons/check.svg">
                                             </span>
                                         </div>
-                                        <?= esc_html($material->name); ?>
+                                      <span class="hover:text-black-40 duration-300 transition-colors"><?= esc_html($material->name); ?></span>
                                     </label>
 
                                 <?php endforeach; ?>
@@ -188,7 +188,7 @@ $product_type = ucwords($segments[0] ?? '');
                         <div class="grid grid-cols-1 gap-3 filter-item">
                             <div class="text-primary-dark-grey cursor-pointer filter-toggle  flex justify-between items-center text-eyebrow font-secondary uppercase font-semibold leading-100">Types
                                 <svg
-                                    class="filter-svg transition-transform duration-300"
+                                    class="filter-svg transition-transform duration-300 rotate-180"
                                     xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
                                     <path d="M6 7.4L0 1.4L1.4 0L6 4.6L10.6 0L12 1.4L6 7.4Z" fill="#3E3C3C" />
                                 </svg>
@@ -212,7 +212,7 @@ $product_type = ucwords($segments[0] ?? '');
                                                 <img src="<?php echo get_template_directory_uri(); ?>/public/images/icons/check.svg">
                                             </span>
                                         </div>
-                                        <?= esc_html($type->name); ?>
+                                        <span class="hover:text-black-40 duration-300 transition-colors"><?= esc_html($type->name); ?></span>
                                     </label>
 
                                 <?php endforeach; ?>
@@ -221,7 +221,7 @@ $product_type = ucwords($segments[0] ?? '');
                         <div class="grid grid-cols-1 gap-3 filter-item">
                             <div class="text-primary-dark-grey filter-toggle cursor-pointer flex justify-between items-center text-eyebrow font-secondary uppercase font-semibold leading-100">Genders
                                 <svg
-                                    class="filter-svg transition-transform duration-300"
+                                    class="filter-svg transition-transform duration-300 rotate-180"
                                     xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
                                     <path d="M6 7.4L0 1.4L1.4 0L6 4.6L10.6 0L12 1.4L6 7.4Z" fill="#3E3C3C" />
                                 </svg>
@@ -248,7 +248,7 @@ $product_type = ucwords($segments[0] ?? '');
                                                 <img src="<?php echo get_template_directory_uri(); ?>/public/images/icons/check.svg">
                                             </span>
                                         </div>
-                                        <?= esc_html($gender->name); ?>
+                                        <span class="hover:text-black-40 duration-300 transition-colors"><?= esc_html($gender->name); ?></span>
 
                                     </label>
 
@@ -269,7 +269,7 @@ $product_type = ucwords($segments[0] ?? '');
                                         <img src="<?= get_template_directory_uri() ?>/public/images/clocks.png"
                                             alt="header-f" class="object-cover group-hover:scale-105 transition-all duration-300  aspect-[373/372] ">
                                     <?php endif; ?>
-                                    <div class="line-clamp-2 text-black font-secondary heading5 font-semibold leading-120"><?= the_title() ?></div>
+                                    <div class="line-clamp-2 text-black font-secondary heading5 font-semibold leading-120 group-hover:text-logo-green duration-300 transition-colors"><?= the_title() ?></div>
                                 </a>
                             <?php endwhile; ?>
                             <?php wp_reset_postdata(); ?>
@@ -281,7 +281,7 @@ $product_type = ucwords($segments[0] ?? '');
                         <nav class="mt-[60px]" aria-label="<?php esc_attr_e('Jewelry list pagination', 'honnete-wp'); ?>">
                             <ul class="flex flex-wrap justify-center text-center items-center">
                                 <?php foreach ($pagination_links as $link) : ?>
-                                    <li class="text-body-md flex jusctify-center items-center pagination-text  mr-[10px] last:mr-0 font-primary leading-150 text-black-80">
+                                    <li class="text-body-md flex jusctify-center  items-center pagination-text  mr-[10px] last:mr-0 font-primary leading-150 text-black-80">
                                         <?php echo wp_kses_post($link); ?>
                                     </li>
                                 <?php endforeach; ?>

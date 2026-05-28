@@ -2,6 +2,10 @@
   @apply flex justify-between gap-[40px] 4xl:gap-[60px] items-center;
 }
 
+.primary-menu > ul.menu > li:nth-child(3) > a {
+  @apply pointer-events-none;
+}
+
 .primary-menu > ul.menu > li {
   @apply hover:text-logo-orange text-black;
 }
