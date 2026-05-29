@@ -129,7 +129,7 @@ $product_type = ucwords($segments[0] ?? '');
 </div>
 
 
-<div block-name="watch-list" class="py-20 lg:py-10 2xl:py-20 6xl:py-100">
+<div block-name="watch-list" class="py-20 lg:py-20 2xl:py-24 6xl:py-100">
     <div class="container-base">
         <div class="container-md">
             <div class="flex flex-col lg:flex-row justify-between items-start gap-[60px]">
