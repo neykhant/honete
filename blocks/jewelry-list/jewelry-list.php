@@ -126,11 +126,11 @@ $product_type = ucwords($segments[0] ?? '');
     </div>
 </div>
 
-<div block-name="jewelry-list" class="py-20 lg:py-10 2xl:py-20 6xl:py-100">
+<div block-name="jewelry-list" class="py-20 lg:py-20 2xl:py-24 6xl:py-100">
     <div class="container-base">
         <div class="container-md">
             <div class="flex  flex-col lg:flex-row justify-between items-start gap-[60px]">
-                <div class="w-[25%] grid grid-cols-1">
+                <div class="w-full lg:w-[25%] grid grid-cols-1">
                     <div class="flex gap-2 mb-5 w-fit group justify-center items-center">
                         <p class="group-hover:text-primary-orange duration-300 inline-block mr-[10px] transition-colors underline cursor-pointer text-black-80 text-body-md leading-160 font-semibold font-primary" id="clear-all">Clear All</p>
                         <img class="block group-hover:hidden aspect-[15/15] max-h-[15px]" src="<?= get_template_directory_uri() ?>/public/images/icons/system-uicons_reset.svg" alt="">

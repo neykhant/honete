@@ -65,7 +65,7 @@ $product_type = ucwords($segments[0] ?? '');
                 <span class="ml-[10px]">Back</span>
             </button>
             <div class="grid grid-cols-1 gap-5 lg:gap-10 3xl:gap-20 lg:grid-cols-2 mt-5 lg:mt-5 3xl:mt-10 6xl:mt-20">
-                <div class="product-detail-swipper h-auto max-h-max relative">
+                <div class="product-detail-swipper h-fit max-h-fit relative">
                     <div style="--swiper-navigation-color: #ED7D31; --swiper-pagination-color: #ED7D31" class="swiper mySwiper2">
                         <div class="swiper-wrapper slider1-wrapper">
                             <?php foreach ($galleries as $gallery): ?>
@@ -206,7 +206,7 @@ $product_type = ucwords($segments[0] ?? '');
                     </div> -->
                 </div>
             </div>
-            <div class="pt-5 lg:pt-10 2xl:pt-20 6xl:pt-100">
+            <div class="pt-10 lg:pt-10 2xl:pt-20 6xl:pt-100">
                 <div class="text-black heading3 font-secondary font-semibold mb-10 text-center leading-120">You Might Also Like</div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-[60px]">
                     <?php if ($liked_watches == false || count($liked_watches) == 0): ?>

@@ -19,7 +19,7 @@ $numberList = !empty(get_field('image_list')) ? get_field('image_list') : [];
     <div class="container-base lg:!pr-0">
         <div class="container-md lg:!pr-0">
             <div class="flex flex-col lg:flex-row gap-10 lg:gap-20">
-                <div class="w-full lg:w-1/2">
+                <div class="w-full lg:w-full lg:max-w-[700px]">
                     <h2 class="heading2 text-logo-green"><?= $title ?></h2>
                     <div class="text-body-lg text-black-80 mt-5"><?= $description ?></div>
                     <?php if ($button):
@@ -32,7 +32,7 @@ $numberList = !empty(get_field('image_list')) ? get_field('image_list') : [];
                     <?php endif; ?>
                 </div>
 
-                <div class="relative w-full lg:w-1/2">
+                <div class="relative w-full lg:w-full">
                     <div class="relative">
                         <div id="image-row" class="flex overflow-x-auto hide-scrollbar scroll-smooth gap-5">
                             <?php foreach ($numberList as $index => $item_list):

@@ -69,10 +69,10 @@ $highlight_search_term = static function ($text, $term) {
                 ));
                 ?>
                 <?php if (!empty($pagination_links)): ?>
-                    <nav class="mt-10" aria-label="Search results pagination">
-                        <ul class="flex flex-wrap items-center gap-2">
+                    <nav class="mt-[60px]" aria-label="Search results pagination">
+                        <ul class="flex justify-center flex-wrap items-center gap-2">
                             <?php foreach ($pagination_links as $link): ?>
-                                <li class="text-body-md font-primary leading-150 text-black-80">
+                                <li class="text-button search-pagination font-primary leading-normal uppercase font-bold text-primary-dark-grey">
                                     <?php echo wp_kses_post($link); ?>
                                 </li>
                             <?php endforeach; ?>
