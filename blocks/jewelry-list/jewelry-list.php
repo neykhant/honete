@@ -149,7 +149,7 @@ $product_type = ucwords($segments[0] ?? '');
                             </svg>
                         </div>
                         <div class="grid grid-cols-1 gap-3 filter-item">
-                            <div class="text-primary-dark-grey text-eyebrow cursor-pointer filter-toggle  flex justify-between  items-center font-secondary uppercase font-semibold leading-100">Watch Materials
+                            <div class="text-primary-dark-grey text-eyebrow cursor-pointer filter-toggle  flex justify-between  items-center font-secondary uppercase font-semibold leading-100">Jewelry Materials
                                 <svg
                                     class="filter-svg transition-transform duration-300 rotate-180"
                                     xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
