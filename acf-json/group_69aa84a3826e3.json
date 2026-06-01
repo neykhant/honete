@@ -117,9 +117,9 @@
     "location": [
         [
             {
-                "param": "block",
+                "param": "options_page",
                 "operator": "==",
-                "value": "vo-custom-blocks\/connect-with-us"
+                "value": "connect-with-us"
             }
         ]
     ],
@@ -135,5 +135,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1780293113
+    "modified": 1780296711
 }

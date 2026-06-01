@@ -5,12 +5,12 @@
  *
  * @param array $block The block settings and attributes.
  */
-$connect_with_us_title = !empty(get_field('connect_with_us_title')) ? get_field('connect_with_us_title') : 'Your text here.eee..';
-$post_id = $args['post_id'] ?? get_the_ID();
-$connect_with_us_description = !empty(get_field('connect_with_us_description')) ? get_field('connect_with_us_description') : 'Your text here...';
-$connect_with_us_button = !empty(get_field('connect_with_us_button')) ? get_field('connect_with_us_button') : null;
-$connect_with_us_image = !empty(get_field('connect_with_us_image')) ? get_field('connect_with_us_image') : [];
-$connect_with_us_mobile_image = !empty(get_field('connect_with_us_mobile_image')) ? get_field('connect_with_us_mobile_image') : [];
+$connect_with_us_title = !empty(get_field('connect_with_us_title', 'option')) ? get_field('connect_with_us_title', 'option') : 'Your text here.eee..';
+
+$connect_with_us_description = !empty(get_field('connect_with_us_description', 'option')) ? get_field('connect_with_us_description', 'option') : 'Your text here...';
+$connect_with_us_button = !empty(get_field('connect_with_us_button', 'option')) ? get_field('connect_with_us_button', 'option') : null;
+$connect_with_us_image = !empty(get_field('connect_with_us_image', 'option')) ? get_field('connect_with_us_image', 'option') : [];
+$connect_with_us_mobile_image = !empty(get_field('connect_with_us_mobile_image', 'option')) ? get_field('connect_with_us_mobile_image', 'option') : [];
 
 ?>
 
@@ -40,10 +40,10 @@ $connect_with_us_mobile_image = !empty(get_field('connect_with_us_mobile_image')
         </div>
         <div class="absolute inset-0 bg-logo-green/50 md:bg-transparent md:bg-green-fade z-10"></div>
         <!-- for desktop -->
-        <img src="<?php echo  $connect_with_us_image['url']; ?>"
+        <img src="<?php echo  $connect_with_us_image['url'] ?? ''; ?>"
             alt="" class="absolute inset-0 object-cover w-full h-full hidden md:flex" />
         <!-- for mobile -->
-        <img src="<?php echo $connect_with_us_mobile_image['url']; ?>"
+        <img src="<?php echo $connect_with_us_mobile_image['url'] ?? ''; ?>"
             alt="" class="absolute flex md:hidden inset-0 object-cover w-full h-full" />
         <!-- hidden md: -->
         <!-- <img src="<?= get_template_directory_uri() ?>/public/images/overlay-cont.png" 
