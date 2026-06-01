@@ -4,8 +4,8 @@
     "fields": [
         {
             "key": "field_69aa84a4da230",
-            "label": "title",
-            "name": "title",
+            "label": "Connect with us Title",
+            "name": "connect_with_us_title",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -25,8 +25,8 @@
         },
         {
             "key": "field_69aa84d9da231",
-            "label": "description",
-            "name": "description",
+            "label": "Connect with us description",
+            "name": "connect_with_us_description",
             "aria-label": "",
             "type": "wysiwyg",
             "instructions": "",
@@ -46,8 +46,8 @@
         },
         {
             "key": "field_69aa84e3da232",
-            "label": "button_connect",
-            "name": "button_connect",
+            "label": "Connect with us button",
+            "name": "connect_with_us_button",
             "aria-label": "",
             "type": "link",
             "instructions": "",
@@ -63,8 +63,8 @@
         },
         {
             "key": "field_69ae857b9e763",
-            "label": "image",
-            "name": "image",
+            "label": "Connect with us image",
+            "name": "connect_with_us_image",
             "aria-label": "",
             "type": "image",
             "instructions": "",
@@ -89,8 +89,8 @@
         },
         {
             "key": "field_69c351a65b9ce",
-            "label": "mobile_image",
-            "name": "mobile_image",
+            "label": "Connect with us mobile image",
+            "name": "connect_with_us_mobile_image",
             "aria-label": "",
             "type": "image",
             "instructions": "",
@@ -117,9 +117,9 @@
     "location": [
         [
             {
-                "param": "block",
+                "param": "options_page",
                 "operator": "==",
-                "value": "vo-custom-blocks\/connect-with-us"
+                "value": "connect-with-us"
             }
         ]
     ],
@@ -135,5 +135,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1779418800
+    "modified": 1780296711
 }

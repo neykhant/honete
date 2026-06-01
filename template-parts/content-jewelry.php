@@ -200,3 +200,6 @@ $product_type = ucwords($segments[0] ?? '');
         </div>
     </div>
 </div>
+
+<!-- get connect with us  -->
+<?php  get_template_part('blocks/connect-with-us/connect-with-us'); ?>
